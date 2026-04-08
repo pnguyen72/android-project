@@ -5,12 +5,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.project.navigation.AppNavHost
+import com.example.project.navigation.BottomNavBar
+import com.example.project.navigation.QuizBottomNavBar
 import com.example.project.ui.theme.ProjectTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,29 +20,22 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ProjectTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                val navController = rememberNavController()
+                val backStackEntry = navController.currentBackStackEntryAsState().value
+                val currentRoute = backStackEntry?.destination?.route
+                val isQuizRoute = currentRoute?.startsWith("quiz/") == true
+
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(), bottomBar = {
+                        if (isQuizRoute) {
+                            QuizBottomNavBar(navController = navController)
+                        } else {
+                            BottomNavBar(navController = navController)
+                        }
+                    }) { innerPadding ->
+                    AppNavHost(navController = navController, innerPadding = innerPadding)
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    ProjectTheme {
-        Greeting("Android")
     }
 }
