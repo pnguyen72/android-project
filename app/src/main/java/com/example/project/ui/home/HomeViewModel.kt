@@ -1,11 +1,10 @@
 package com.example.project.ui.home
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.project.data.local.AppDatabase
-import com.example.project.data.repository.GroupSummary
-import com.example.project.data.repository.QuizRepository
+import com.example.project.data.local.GroupSummary
+import com.example.project.data.local.AppRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,15 +15,13 @@ data class HomeUIState(
     val isLoading: Boolean = true, val groups: List<GroupSummary> = emptyList()
 )
 
-class HomeViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository = QuizRepository(AppDatabase.getInstance(application))
-
+class HomeViewModel(private val repo: AppRepository) : ViewModel() {
     private val _uiState = MutableStateFlow(HomeUIState())
     val uiState: StateFlow<HomeUIState> = _uiState.asStateFlow()
 
     init {
         viewModelScope.launch {
-            repository.observeGroupSummaries().collect { groups ->
+            repo.observeGroupSummaries().collect { groups ->
                 _uiState.update {
                     it.copy(isLoading = false, groups = groups)
                 }
@@ -34,7 +31,13 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     fun resetGroup(groupId: String) {
         viewModelScope.launch {
-            repository.resetGroupProgress(groupId)
+            repo.resetGroupProgress(groupId)
+        }
+    }
+
+    class Factory(private val repo: AppRepository) : ViewModelProvider.Factory {
+        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+            return HomeViewModel(repo = repo) as T
         }
     }
 }

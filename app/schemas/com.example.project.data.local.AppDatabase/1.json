@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "5a832f510b9f0de2e2c27be288f3c65d",
+    "identityHash": "cf7b7f7bbb65298320c4dc4602a9c2fd",
     "entities": [
       {
         "tableName": "quiz_groups",
@@ -83,7 +83,7 @@
       },
       {
         "tableName": "question_progress",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`question_id` TEXT NOT NULL, `group_id` TEXT NOT NULL, `is_mastered` INTEGER NOT NULL, PRIMARY KEY(`question_id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`question_id` TEXT NOT NULL, `is_mastered` INTEGER NOT NULL, `last_attempt_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`question_id`), FOREIGN KEY(`question_id`) REFERENCES `questions`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
         "fields": [
           {
             "fieldPath": "questionId",
@@ -92,14 +92,14 @@
             "notNull": true
           },
           {
-            "fieldPath": "groupId",
-            "columnName": "group_id",
-            "affinity": "TEXT",
+            "fieldPath": "isMastered",
+            "columnName": "is_mastered",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
-            "fieldPath": "isMastered",
-            "columnName": "is_mastered",
+            "fieldPath": "lastAttemptEpochMs",
+            "columnName": "last_attempt_epoch_ms",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -109,7 +109,20 @@
           "columnNames": [
             "question_id"
           ]
-        }
+        },
+        "foreignKeys": [
+          {
+            "table": "questions",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "question_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
       },
       {
         "tableName": "study_sessions",
@@ -150,7 +163,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5a832f510b9f0de2e2c27be288f3c65d')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'cf7b7f7bbb65298320c4dc4602a9c2fd')"
     ]
   }
 }

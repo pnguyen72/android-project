@@ -35,7 +35,9 @@ abstract class AppDatabase : RoomDatabase() {
                 ctx.applicationContext,
                 AppDatabase::class.java,
                 "quiz.db",
-            ).createFromAsset("quiz_seed.db").build()
+            )
+                .createFromAsset("quiz_seed.db")
+                .build()
         }
     }
 }

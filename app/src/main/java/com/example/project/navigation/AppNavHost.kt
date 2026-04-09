@@ -5,6 +5,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -15,6 +16,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.project.data.local.AppRepository
 import com.example.project.ui.home.HomeScreen
 import com.example.project.ui.home.HomeViewModel
 import com.example.project.ui.quiz.QuizScreen
@@ -70,10 +72,13 @@ fun QuizBottomNavBar(navController: NavHostController) {
 fun AppNavHost(
     navController: NavHostController = rememberNavController(),
     innerPadding: PaddingValues,
+    repo: AppRepository,
 ) {
     NavHost(navController = navController, startDestination = AppRoutes.HOME) {
         composable(route = AppRoutes.HOME) {
-            val viewModel: HomeViewModel = viewModel()
+            val viewModel: HomeViewModel = viewModel(
+                factory = HomeViewModel.Factory(repo = repo)
+            )
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
             HomeScreen(
@@ -81,7 +86,8 @@ fun AppNavHost(
                 uiState = uiState,
                 onStartGroup = { groupId, groupName ->
                     navController.navigate(AppRoutes.quiz(groupId, groupName))
-                }, onResetGroup = viewModel::resetGroup
+                },
+                onResetGroup = viewModel::resetGroup
             )
         }
 
@@ -97,16 +103,23 @@ fun AppNavHost(
             route = AppRoutes.QUIZ,
             arguments = listOf(
                 navArgument("groupId") { type = NavType.StringType },
-                navArgument("groupName") {
-                    type = NavType.StringType
-                    defaultValue = ""
-                }
-            )
+                navArgument("groupName") { type = NavType.StringType })
         ) { backStackEntry ->
-            val groupId = backStackEntry.arguments?.getString("groupId").orEmpty()
+            val groupId = backStackEntry.arguments?.getString("groupId")
+            if (groupId == null) {
+                LaunchedEffect(Unit) {
+                    navController.popBackStack()
+                }
+                return@composable
+            }
+
             QuizScreen(
-                innerPadding = innerPadding, groupId = groupId
-            )
+                innerPadding = innerPadding,
+                groupId = groupId,
+                repo = repo,
+            ) {
+                navController.popBackStack(route = AppRoutes.HOME, inclusive = false)
+            }
         }
     }
 }

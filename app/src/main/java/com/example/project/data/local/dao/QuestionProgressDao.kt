@@ -10,6 +10,15 @@ interface QuestionProgressDao {
     @Upsert
     suspend fun upsert(progress: QuestionProgressEntity)
 
-    @Query("DELETE FROM question_progress WHERE group_id = :groupId")
+    @Query(
+        """
+        DELETE FROM question_progress
+        WHERE question_id IN (
+            SELECT id
+            FROM questions
+            WHERE group_id = :groupId
+        )
+        """
+    )
     suspend fun clearByGroup(groupId: String)
 }
