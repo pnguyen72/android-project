@@ -31,18 +31,14 @@ class MainActivity : ComponentActivity() {
                 val isQuizRoute = currentRoute?.startsWith("quiz/") == true
 
                 Scaffold(
-                    modifier = Modifier.fillMaxSize(), bottomBar = {
-                        if (isQuizRoute) {
-                            QuizBottomNavBar(navController = navController)
-                        } else {
-                            BottomNavBar(navController = navController)
-                        }
+                    modifier = Modifier.fillMaxSize(),
+                    bottomBar = {
+                        if (isQuizRoute)
+                            QuizBottomNavBar(navController)
+                        else
+                            BottomNavBar(navController)
                     }) { innerPadding ->
-                    AppNavHost(
-                        navController = navController,
-                        innerPadding = innerPadding,
-                        repo = repo
-                    )
+                    AppNavHost(navController, innerPadding, repo)
                 }
             }
         }

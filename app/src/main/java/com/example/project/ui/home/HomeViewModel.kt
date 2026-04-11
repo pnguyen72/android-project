@@ -3,8 +3,8 @@ package com.example.project.ui.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.project.data.local.GroupSummary
 import com.example.project.data.local.AppRepository
+import com.example.project.data.local.dao.QuizGroup
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class HomeUIState(
-    val isLoading: Boolean = true, val groups: List<GroupSummary> = emptyList()
+    val groups: List<QuizGroup> = emptyList()
 )
 
 class HomeViewModel(private val repo: AppRepository) : ViewModel() {
@@ -21,18 +21,14 @@ class HomeViewModel(private val repo: AppRepository) : ViewModel() {
 
     init {
         viewModelScope.launch {
-            repo.observeGroupSummaries().collect { groups ->
-                _uiState.update {
-                    it.copy(isLoading = false, groups = groups)
-                }
+            repo.quizGroupsFlow().collect { groups ->
+                _uiState.update { it.copy(groups = groups) }
             }
         }
     }
 
-    fun resetGroup(groupId: String) {
-        viewModelScope.launch {
-            repo.resetGroupProgress(groupId)
-        }
+    fun resetGroup(group: QuizGroup) {
+        viewModelScope.launch { repo.resetProgress(group.id) }
     }
 
     class Factory(private val repo: AppRepository) : ViewModelProvider.Factory {

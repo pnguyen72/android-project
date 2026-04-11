@@ -7,8 +7,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -18,7 +16,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.project.data.local.AppRepository
 import com.example.project.ui.home.HomeScreen
-import com.example.project.ui.home.HomeViewModel
 import com.example.project.ui.quiz.QuizScreen
 import com.example.project.ui.settings.SettingsScreen
 import com.example.project.ui.stats.StatsScreen
@@ -31,14 +28,17 @@ fun BottomNavBar(navController: NavHostController) {
     NavigationBar {
         bottomDestinations.forEach { destination ->
             val selected = currentRoute == destination.route
-            NavigationBarItem(selected = selected, onClick = {
-                navController.navigate(destination.route) {
-                    popUpTo(AppRoutes.HOME) {
-                        inclusive = false
+            NavigationBarItem(
+                selected = selected,
+                icon = { Text(text = "") },
+                label = { Text(text = destination.label) },
+                onClick = {
+                    navController.navigate(destination.route) {
+                        popUpTo(AppRoutes.HOME) { inclusive = false }
+                        launchSingleTop = true
                     }
-                    launchSingleTop = true
-                }
-            }, icon = { Text(text = "") }, label = { Text(text = destination.label) })
+                },
+            )
         }
     }
 }
@@ -74,29 +74,13 @@ fun AppNavHost(
     innerPadding: PaddingValues,
     repo: AppRepository,
 ) {
-    NavHost(navController = navController, startDestination = AppRoutes.HOME) {
+    NavHost(navController, startDestination = AppRoutes.HOME) {
         composable(route = AppRoutes.HOME) {
-            val viewModel: HomeViewModel = viewModel(
-                factory = HomeViewModel.Factory(repo = repo)
-            )
-            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
-            HomeScreen(
-                innerPadding = innerPadding,
-                uiState = uiState,
-                onStartGroup = { groupId, groupName ->
-                    navController.navigate(AppRoutes.quiz(groupId, groupName))
-                },
-                onResetGroup = viewModel::resetGroup
-            )
-        }
-
-        composable(route = AppRoutes.STATS) {
-            StatsScreen(innerPadding = innerPadding)
-        }
-
-        composable(route = AppRoutes.SETTINGS) {
-            SettingsScreen(innerPadding = innerPadding)
+            HomeScreen(innerPadding, repo) { group ->
+                navController.navigate(
+                    AppRoutes.quiz(group.id, group.name)
+                )
+            }
         }
 
         composable(
@@ -113,13 +97,17 @@ fun AppNavHost(
                 return@composable
             }
 
-            QuizScreen(
-                innerPadding = innerPadding,
-                groupId = groupId,
-                repo = repo,
-            ) {
+            QuizScreen(innerPadding, groupId, repo) {
                 navController.popBackStack(route = AppRoutes.HOME, inclusive = false)
             }
+        }
+
+        composable(route = AppRoutes.STATS) {
+            StatsScreen(innerPadding, repo)
+        }
+
+        composable(route = AppRoutes.SETTINGS) {
+            SettingsScreen(innerPadding)
         }
     }
 }

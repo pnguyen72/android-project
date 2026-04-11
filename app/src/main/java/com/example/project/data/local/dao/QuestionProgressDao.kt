@@ -20,5 +20,5 @@ interface QuestionProgressDao {
         )
         """
     )
-    suspend fun clearByGroup(groupId: String)
+    suspend fun clearGroup(groupId: String)
 }

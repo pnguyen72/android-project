@@ -10,68 +10,61 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.project.data.local.GroupSummary
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.project.data.local.AppRepository
+import com.example.project.data.local.dao.QuizGroup
 
 @Composable
 fun HomeScreen(
-    innerPadding: PaddingValues,
-    uiState: HomeUIState,
-    onStartGroup: (String, String) -> Unit,
-    onResetGroup: (String) -> Unit
+    innerPadding: PaddingValues, repo: AppRepository, onStartGroup: (QuizGroup) -> Unit
 ) {
-    if (uiState.isLoading) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            verticalArrangement = Arrangement.Center
-        ) {
-            CircularProgressIndicator(modifier = Modifier.padding(16.dp))
-        }
-        return
-    }
+    val viewModel: HomeViewModel = viewModel(
+        factory = HomeViewModel.Factory(repo)
+    )
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
 
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
             .padding(innerPadding)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
         item {
             Text(
-                text = "Quiz groups", style = MaterialTheme.typography.headlineSmall
+                text = "Quizzes",
+                style = MaterialTheme.typography.headlineSmall,
             )
         }
 
-        items(uiState.groups, key = GroupSummary::id) { group ->
+        items(uiState.groups, key = QuizGroup::id) { group ->
             GroupCard(
                 group = group,
-                onStartGroup = { onStartGroup(group.id, group.name) },
-                onResetGroup = { onResetGroup(group.id) })
+                onStart = { onStartGroup(group) },
+                onReset = { viewModel.resetGroup(group) })
         }
     }
 }
 
 @Composable
-private fun GroupCard(
-    group: GroupSummary, onStartGroup: () -> Unit, onResetGroup: () -> Unit
-) {
+private fun GroupCard(group: QuizGroup, onStart: () -> Unit, onReset: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text(text = group.name, style = MaterialTheme.typography.titleLarge)
+            Text(text = group.name, style = MaterialTheme.typography.titleMedium)
             Text(text = group.description, style = MaterialTheme.typography.bodyMedium)
 
             if (group.masteredQuestions > 0) {
@@ -82,7 +75,7 @@ private fun GroupCard(
             }
 
             Button(
-                onClick = onStartGroup,
+                onClick = onStart,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = group.remainingQuestions > 0
             ) {
@@ -90,8 +83,8 @@ private fun GroupCard(
             }
 
             if (group.masteredQuestions > 0) {
-                OutlinedButton(onClick = onResetGroup, modifier = Modifier.fillMaxWidth()) {
-                    Text(text = "Reset progress for this group")
+                OutlinedButton(onClick = onReset, modifier = Modifier.fillMaxWidth()) {
+                    Text(text = "Reset progress")
                 }
             }
         }

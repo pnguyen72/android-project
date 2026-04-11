@@ -23,6 +23,6 @@ data class QuestionProgressEntity(
     @ColumnInfo(name = "is_mastered")
     val isMastered: Boolean,
 
-    @ColumnInfo(name = "last_attempt_epoch_ms")
-    val lastAttemptEpochMs: Long = 0,
+    @ColumnInfo(name = "last_attempt_time")
+    val lastAttemptTime: Long = 0,
 )

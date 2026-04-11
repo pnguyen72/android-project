@@ -13,7 +13,7 @@ interface QuestionDao {
         LEFT JOIN question_progress p ON p.question_id = q.id
         WHERE q.group_id = :groupId
           AND IFNULL(p.is_mastered, 0) = 0
-        ORDER BY IFNULL(p.last_attempt_epoch_ms, 0) ASC, q.id ASC
+        ORDER BY IFNULL(p.last_attempt_time, 0) ASC
         LIMIT 1
         """
     )

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -17,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.project.data.local.AppRepository
+import com.example.project.ui.common.Swipeable
 
 
 @Composable
@@ -27,10 +27,7 @@ fun QuizScreen(
     onQuizComplete: () -> Unit,
 ) {
     val viewModel: QuizViewModel = viewModel(
-        factory = QuizViewModel.Factory(
-            repo = repo,
-            groupId = groupId
-        )
+        factory = QuizViewModel.Factory(repo, groupId)
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -54,25 +51,37 @@ fun QuizScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        val currentQuestion = uiState.currentQuestion
-        if (uiState.isLoading || currentQuestion == null) {
-            CircularProgressIndicator(modifier = Modifier.fillMaxWidth())
-            return@Column
-        }
+        val currentQuestion = uiState.currentQuestion ?: return@Column
 
         Text(text = "Swipe left for False, right for True")
-        if (uiState.isAnswering) {
+        if (uiState.isCorrect != null) {
             Text(
-                text = uiState.feedbackMessage ?: " ",
+                text = if (uiState.isCorrect == true) "Correct" else "Incorrect",
                 modifier = Modifier.fillMaxWidth(),
             )
-        } else {
+        } else if (!uiState.isAnswered) {
             QuestionCard(
                 questionId = currentQuestion.id,
                 prompt = currentQuestion.prompt,
-            ) {
-                viewModel.submitAnswer(it)
-            }
+                onAnswer = viewModel::submitAnswer
+            )
         }
+    }
+}
+
+
+@Composable
+fun QuestionCard(
+    questionId: String,
+    prompt: String,
+    onAnswer: (Boolean) -> Unit,
+) {
+    Swipeable(
+        key = questionId,
+        modifier = Modifier.fillMaxWidth(),
+        onSwipeRight = { onAnswer(true) },
+        onSwipeLeft = { onAnswer(false) },
+    ) {
+        Text(text = prompt, modifier = Modifier.fillMaxWidth())
     }
 }
