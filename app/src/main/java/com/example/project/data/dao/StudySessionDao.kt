@@ -1,19 +1,16 @@
-package com.example.project.data.local.dao
+package com.example.project.data.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
 import androidx.room.Query
-import com.example.project.data.local.entity.StudySessionEntity
+import androidx.room.Upsert
+import com.example.project.data.entity.StudySessionEntity
 
-data class GroupStudyTime(
-    val groupName: String,
-    val time: Long
-)
+data class GroupStudyTime(val groupName: String, val time: Long)
 
 @Dao
 interface StudySessionDao {
-    @Insert
-    suspend fun insert(session: StudySessionEntity)
+    @Upsert
+    suspend fun upsert(session: StudySessionEntity)
 
     @Query(
         """

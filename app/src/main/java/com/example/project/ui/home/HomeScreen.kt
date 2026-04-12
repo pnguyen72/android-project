@@ -19,8 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.project.data.local.AppRepository
-import com.example.project.data.local.dao.QuizGroup
+import com.example.project.data.AppRepository
+import com.example.project.data.dao.QuizGroup
 
 @Composable
 fun HomeScreen(

@@ -1,8 +1,8 @@
-package com.example.project.data.local.dao
+package com.example.project.data.dao
 
 import androidx.room.Dao
 import androidx.room.Query
-import com.example.project.data.local.entity.QuestionEntity
+import com.example.project.data.entity.QuestionEntity
 
 @Dao
 interface QuestionDao {

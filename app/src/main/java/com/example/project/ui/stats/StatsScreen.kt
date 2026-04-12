@@ -18,7 +18,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.project.data.local.AppRepository
+import com.example.project.data.AppRepository
 import com.example.project.ui.common.Swipeable
 import java.time.YearMonth
 import java.time.format.TextStyle

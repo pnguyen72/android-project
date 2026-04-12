@@ -1,7 +1,7 @@
 package com.example.project.ui.stats
 
 import androidx.compose.ui.graphics.Color
-import com.example.project.data.local.entity.StudySessionEntity
+import com.example.project.data.entity.StudySessionEntity
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate

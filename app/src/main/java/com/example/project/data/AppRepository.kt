@@ -1,7 +1,7 @@
-package com.example.project.data.local
+package com.example.project.data
 
-import com.example.project.data.local.entity.QuestionProgressEntity
-import com.example.project.data.local.entity.StudySessionEntity
+import com.example.project.data.entity.QuestionProgressEntity
+import com.example.project.data.entity.StudySessionEntity
 
 class AppRepository(private val db: AppDatabase) {
     fun quizGroupsFlow() = db.quizGroupDao().flow()
@@ -37,10 +37,10 @@ class AppRepository(private val db: AppDatabase) {
         db.questionProgressDao().clearGroup(groupId)
     }
 
-    suspend fun recordStudySession(groupId: String, startEpoch: Long, endEpoch: Long) {
-        db.studySessionDao().insert(
+    suspend fun recordStudySession(startEpoch: Long, endEpoch: Long, groupId: String) {
+        db.studySessionDao().upsert(
             StudySessionEntity(
-                groupId = groupId, startEpoch = startEpoch, endEpoch = endEpoch
+                startEpoch = startEpoch, endEpoch = endEpoch, groupId = groupId,
             )
         )
     }

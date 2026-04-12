@@ -3,8 +3,8 @@ package com.example.project.ui.quiz
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.project.data.local.AppRepository
-import com.example.project.data.local.entity.QuestionEntity
+import com.example.project.data.AppRepository
+import com.example.project.data.entity.QuestionEntity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -54,14 +54,12 @@ class QuizViewModel(private val repo: AppRepository, private val groupId: String
             delay(1000)
             loadNextQuestion()
         }
-    }
 
-    fun finishSession() {
         viewModelScope.launch {
             repo.recordStudySession(
-                groupId = groupId,
                 startEpoch = startEpoch,
-                endEpoch = System.currentTimeMillis() / 1000
+                endEpoch = System.currentTimeMillis() / 1000,
+                groupId = groupId,
             )
         }
     }

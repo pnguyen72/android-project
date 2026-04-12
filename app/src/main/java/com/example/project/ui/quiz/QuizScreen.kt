@@ -8,14 +8,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.project.data.local.AppRepository
+import com.example.project.data.AppRepository
 import com.example.project.ui.common.Swipeable
 
 
@@ -30,12 +29,6 @@ fun QuizScreen(
         factory = QuizViewModel.Factory(repo, groupId)
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
-    DisposableEffect(viewModel) {
-        onDispose {
-            viewModel.finishSession()
-        }
-    }
 
     if (uiState.isSessionComplete) {
         LaunchedEffect(Unit) {

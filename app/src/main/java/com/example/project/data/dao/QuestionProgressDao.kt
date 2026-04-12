@@ -1,9 +1,9 @@
-package com.example.project.data.local.dao
+package com.example.project.data.dao
 
 import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
-import com.example.project.data.local.entity.QuestionProgressEntity
+import com.example.project.data.entity.QuestionProgressEntity
 
 @Dao
 interface QuestionProgressDao {

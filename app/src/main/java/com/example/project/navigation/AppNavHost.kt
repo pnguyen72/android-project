@@ -14,7 +14,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.project.data.local.AppRepository
+import com.example.project.data.AppRepository
 import com.example.project.ui.home.HomeScreen
 import com.example.project.ui.quiz.QuizScreen
 import com.example.project.ui.settings.SettingsScreen

@@ -1,4 +1,4 @@
-package com.example.project.data.local.entity
+package com.example.project.data.entity
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity

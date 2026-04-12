@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "ab64f887e8d71fa14f32f24b2681d753",
+    "identityHash": "ee79a6b06fd23d34ca4bbf589c720b16",
     "entities": [
       {
         "tableName": "quiz_groups",
@@ -126,20 +126,8 @@
       },
       {
         "tableName": "study_sessions",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `group_id` TEXT NOT NULL, `start_epoch` INTEGER NOT NULL, `end_epoch` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`start_epoch` INTEGER NOT NULL, `end_epoch` INTEGER NOT NULL, `group_id` TEXT NOT NULL, PRIMARY KEY(`start_epoch`))",
         "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "groupId",
-            "columnName": "group_id",
-            "affinity": "TEXT",
-            "notNull": true
-          },
           {
             "fieldPath": "startEpoch",
             "columnName": "start_epoch",
@@ -151,12 +139,18 @@
             "columnName": "end_epoch",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "groupId",
+            "columnName": "group_id",
+            "affinity": "TEXT",
+            "notNull": true
           }
         ],
         "primaryKey": {
-          "autoGenerate": true,
+          "autoGenerate": false,
           "columnNames": [
-            "id"
+            "start_epoch"
           ]
         },
         "indices": [
@@ -174,7 +168,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ab64f887e8d71fa14f32f24b2681d753')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ee79a6b06fd23d34ca4bbf589c720b16')"
     ]
   }
 }

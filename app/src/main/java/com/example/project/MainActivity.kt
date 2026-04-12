@@ -10,8 +10,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.project.data.local.AppDatabase
-import com.example.project.data.local.AppRepository
+import com.example.project.data.AppDatabase
+import com.example.project.data.AppRepository
 import com.example.project.navigation.AppNavHost
 import com.example.project.navigation.BottomNavBar
 import com.example.project.navigation.QuizBottomNavBar

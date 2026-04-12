@@ -3,8 +3,8 @@ package com.example.project.ui.stats
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.project.data.local.AppRepository
-import com.example.project.data.local.dao.GroupStudyTime
+import com.example.project.data.AppRepository
+import com.example.project.data.dao.GroupStudyTime
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -71,9 +71,9 @@ class StatsViewModel(private val repo: AppRepository) : ViewModel() {
     abstract inner class MonthlyComponent {
         protected abstract val state: MonthlyState<*>?
 
-        val month: YearMonth get() = state?.month ?: thisMonth
-        val hasPrevMonth: Boolean get() = state?.hasPrevMonth == true
-        val hasNextMonth: Boolean get() = state?.hasNextMonth == true
+        val month get() = state?.month ?: thisMonth
+        val hasPrevMonth get() = state?.hasPrevMonth == true
+        val hasNextMonth get() = state?.hasNextMonth == true
 
         abstract suspend fun loadMonthData(month: YearMonth, hasPrev: Boolean, hasNext: Boolean)
 
@@ -81,7 +81,7 @@ class StatsViewModel(private val repo: AppRepository) : ViewModel() {
             val earliestMonth = earliestMonthDeferred.await()
             loadMonthData(
                 month,
-                hasPrev = month > earliestMonth,
+                hasPrev = earliestMonth != null && month > earliestMonth,
                 hasNext = month < thisMonth
             )
         }
@@ -103,9 +103,7 @@ class StatsViewModel(private val repo: AppRepository) : ViewModel() {
         override val state get() = uiState.value.heatmap
 
         override suspend fun loadMonthData(month: YearMonth, hasPrev: Boolean, hasNext: Boolean) {
-            val dailyDuration = repo
-                .getStudySessions(month.toEpochRange())
-                .aggregateByDate()
+            val dailyDuration = repo.getStudySessions(month.toEpochRange()).aggregateByDate()
             val heatLevels = month.toCalendarGrid().map { date ->
                 if (date == null) null else dailyDuration[date].toHeatLevel()
             }
@@ -130,10 +128,7 @@ class StatsViewModel(private val repo: AppRepository) : ViewModel() {
             _uiState.update {
                 it.copy(
                     pieChart = MonthlyState(
-                        month = month,
-                        data = data,
-                        hasPrevMonth = hasPrev,
-                        hasNextMonth = hasNext
+                        month = month, data = data, hasPrevMonth = hasPrev, hasNextMonth = hasNext
                     )
                 )
             }

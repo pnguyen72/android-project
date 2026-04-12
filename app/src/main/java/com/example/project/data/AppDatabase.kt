@@ -1,17 +1,17 @@
-package com.example.project.data.local
+package com.example.project.data
 
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.example.project.data.local.dao.QuestionDao
-import com.example.project.data.local.dao.QuestionProgressDao
-import com.example.project.data.local.dao.QuizGroupDao
-import com.example.project.data.local.dao.StudySessionDao
-import com.example.project.data.local.entity.QuestionEntity
-import com.example.project.data.local.entity.QuestionProgressEntity
-import com.example.project.data.local.entity.QuizGroupEntity
-import com.example.project.data.local.entity.StudySessionEntity
+import com.example.project.data.dao.QuestionDao
+import com.example.project.data.dao.QuestionProgressDao
+import com.example.project.data.dao.QuizGroupDao
+import com.example.project.data.dao.StudySessionDao
+import com.example.project.data.entity.QuestionEntity
+import com.example.project.data.entity.QuestionProgressEntity
+import com.example.project.data.entity.QuizGroupEntity
+import com.example.project.data.entity.StudySessionEntity
 
 @Database(
     entities = [
@@ -21,7 +21,6 @@ import com.example.project.data.local.entity.StudySessionEntity
         StudySessionEntity::class,
     ],
     version = 1,
-    exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun quizGroupDao(): QuizGroupDao
