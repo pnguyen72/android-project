@@ -10,6 +10,12 @@ interface QuestionProgressDao {
     @Upsert
     suspend fun upsert(progress: QuestionProgressEntity)
 
+    @Upsert
+    suspend fun upsertAll(progressList: List<QuestionProgressEntity>)
+
+    @Query("SELECT * FROM question_progress")
+    suspend fun get(): List<QuestionProgressEntity>
+
     @Query(
         """
         DELETE FROM question_progress
@@ -20,5 +26,5 @@ interface QuestionProgressDao {
         )
         """
     )
-    suspend fun clearGroup(groupId: String)
+    suspend fun reset(groupId: String)
 }

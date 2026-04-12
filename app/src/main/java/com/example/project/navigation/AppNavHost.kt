@@ -14,11 +14,13 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.project.data.AppRepository
+import com.example.project.data.repo.AppRepository
 import com.example.project.ui.home.HomeScreen
 import com.example.project.ui.quiz.QuizScreen
-import com.example.project.ui.settings.SettingsScreen
+import com.example.project.ui.sync.SyncScreen
 import com.example.project.ui.stats.StatsScreen
+
+data class BottomDestination(val route: String, val label: String)
 
 @Composable
 fun BottomNavBar(navController: NavHostController) {
@@ -26,14 +28,17 @@ fun BottomNavBar(navController: NavHostController) {
     val currentRoute = backStackEntry?.destination?.route
 
     NavigationBar {
-        bottomDestinations.forEach { destination ->
-            val selected = currentRoute == destination.route
+        listOf(
+            BottomDestination(AppRoutes.HOME, "Home"),
+            BottomDestination(AppRoutes.STATS, "Stats"),
+            BottomDestination(AppRoutes.SYNC, "Sync"),
+        ).forEach {
             NavigationBarItem(
-                selected = selected,
-                icon = { Text(text = "") },
-                label = { Text(text = destination.label) },
+                selected = currentRoute == it.route,
+                icon = { Text("") },
+                label = { Text(it.label) },
                 onClick = {
-                    navController.navigate(destination.route) {
+                    navController.navigate(it.route) {
                         popUpTo(AppRoutes.HOME) { inclusive = false }
                         launchSingleTop = true
                     }
@@ -47,22 +52,21 @@ fun BottomNavBar(navController: NavHostController) {
 fun QuizBottomNavBar(navController: NavHostController) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val groupName = backStackEntry?.arguments?.getString("groupName").orEmpty()
-
     NavigationBar {
         NavigationBarItem(
             selected = false,
-            icon = { Text(text = "") },
-            label = { Text(text = "Home") },
+            icon = { Text("") },
+            label = { Text("Home") },
             onClick = {
                 navController.navigate(AppRoutes.HOME) {
                     popUpTo(AppRoutes.HOME)
                 }
-            })
-
+            },
+        )
         NavigationBarItem(
             selected = true,
-            icon = { Text(text = "") },
-            label = { Text(text = groupName.ifBlank { "Quiz" }) },
+            icon = { Text("") },
+            label = { Text(groupName) },
             onClick = { /* Already on the quiz screen, so do nothing on click */ },
         )
     }
@@ -76,9 +80,9 @@ fun AppNavHost(
 ) {
     NavHost(navController, startDestination = AppRoutes.HOME) {
         composable(route = AppRoutes.HOME) {
-            HomeScreen(innerPadding, repo) { group ->
+            HomeScreen(innerPadding, repo) {
                 navController.navigate(
-                    AppRoutes.quiz(group.id, group.name)
+                    AppRoutes.quiz(it.id, it.name)
                 )
             }
         }
@@ -87,27 +91,25 @@ fun AppNavHost(
             route = AppRoutes.QUIZ,
             arguments = listOf(
                 navArgument("groupId") { type = NavType.StringType },
-                navArgument("groupName") { type = NavType.StringType })
+                navArgument("groupName") { type = NavType.StringType },
+            ),
         ) { backStackEntry ->
             val groupId = backStackEntry.arguments?.getString("groupId")
             if (groupId == null) {
-                LaunchedEffect(Unit) {
-                    navController.popBackStack()
-                }
+                LaunchedEffect(Unit) { navController.popBackStack() }
                 return@composable
             }
-
             QuizScreen(innerPadding, groupId, repo) {
                 navController.popBackStack(route = AppRoutes.HOME, inclusive = false)
             }
         }
 
         composable(route = AppRoutes.STATS) {
-            StatsScreen(innerPadding, repo)
+            StatsScreen(innerPadding, repo.local)
         }
 
-        composable(route = AppRoutes.SETTINGS) {
-            SettingsScreen(innerPadding)
+        composable(route = AppRoutes.SYNC) {
+            SyncScreen(innerPadding, repo.sync)
         }
     }
 }

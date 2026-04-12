@@ -8,10 +8,12 @@ import com.example.project.data.dao.QuestionDao
 import com.example.project.data.dao.QuestionProgressDao
 import com.example.project.data.dao.QuizGroupDao
 import com.example.project.data.dao.StudySessionDao
+import com.example.project.data.dao.SyncPrefDao
 import com.example.project.data.entity.QuestionEntity
 import com.example.project.data.entity.QuestionProgressEntity
 import com.example.project.data.entity.QuizGroupEntity
 import com.example.project.data.entity.StudySessionEntity
+import com.example.project.data.entity.SyncPrefEntity
 
 @Database(
     entities = [
@@ -19,6 +21,7 @@ import com.example.project.data.entity.StudySessionEntity
         QuestionEntity::class,
         QuestionProgressEntity::class,
         StudySessionEntity::class,
+        SyncPrefEntity::class,
     ],
     version = 1,
 )
@@ -27,16 +30,15 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun questionDao(): QuestionDao
     abstract fun questionProgressDao(): QuestionProgressDao
     abstract fun studySessionDao(): StudySessionDao
+    abstract fun syncPrefDao(): SyncPrefDao
 
     companion object {
-        fun getInstance(ctx: Context): AppDatabase {
+        fun getInstance(context: Context): AppDatabase {
             return Room.databaseBuilder(
-                ctx.applicationContext,
+                context.applicationContext,
                 AppDatabase::class.java,
                 "quiz.db",
-            )
-                .createFromAsset("quiz_seed.db")
-                .build()
+            ).createFromAsset("quiz_seed.db").build()
         }
     }
 }

@@ -3,7 +3,7 @@ package com.example.project.ui.quiz
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.project.data.AppRepository
+import com.example.project.data.repo.AppRepository
 import com.example.project.data.entity.QuestionEntity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,7 +30,7 @@ class QuizViewModel(private val repo: AppRepository, private val groupId: String
     }
 
     private suspend fun loadNextQuestion() {
-        val nextQuestion = repo.getNextUnmasteredQuestion(groupId)
+        val nextQuestion = repo.local.getNextQuestion(groupId)
         _uiState.update {
             it.copy(
                 currentQuestion = nextQuestion,

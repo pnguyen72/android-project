@@ -19,12 +19,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.project.data.AppRepository
+import com.example.project.data.repo.AppRepository
 import com.example.project.data.dao.QuizGroup
 
 @Composable
 fun HomeScreen(
-    innerPadding: PaddingValues, repo: AppRepository, onStartGroup: (QuizGroup) -> Unit
+    innerPadding: PaddingValues,
+    repo: AppRepository,
+    onStartGroup: (QuizGroup) -> Unit,
 ) {
     val viewModel: HomeViewModel = viewModel(
         factory = HomeViewModel.Factory(repo)

@@ -3,7 +3,7 @@ package com.example.project.ui.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.project.data.AppRepository
+import com.example.project.data.repo.AppRepository
 import com.example.project.data.dao.QuizGroup
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,7 +21,7 @@ class HomeViewModel(private val repo: AppRepository) : ViewModel() {
 
     init {
         viewModelScope.launch {
-            repo.quizGroupsFlow().collect { groups ->
+            repo.local.quizGroupsFlow().collect { groups ->
                 _uiState.update { it.copy(groups = groups) }
             }
         }

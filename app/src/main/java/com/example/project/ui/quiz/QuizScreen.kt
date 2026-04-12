@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.project.data.AppRepository
+import com.example.project.data.repo.AppRepository
 import com.example.project.ui.common.Swipeable
 
 
@@ -42,7 +42,7 @@ fun QuizScreen(
             .fillMaxSize()
             .padding(innerPadding)
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
         val currentQuestion = uiState.currentQuestion ?: return@Column
 

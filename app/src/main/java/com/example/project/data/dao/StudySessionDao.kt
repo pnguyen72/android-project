@@ -12,6 +12,9 @@ interface StudySessionDao {
     @Upsert
     suspend fun upsert(session: StudySessionEntity)
 
+    @Upsert
+    suspend fun upsertAll(sessions: List<StudySessionEntity>)
+
     @Query(
         """
         SELECT *
@@ -23,10 +26,10 @@ interface StudySessionDao {
     )
     // only compare with start epoch to not have to handle cross-time-boundary sessions,
     // simplify the logic
-    suspend fun getSessions(startEpoch: Long?, endEpoch: Long?): List<StudySessionEntity>
+    suspend fun get(startEpoch: Long? = null, endEpoch: Long? = null): List<StudySessionEntity>
 
     @Query("SELECT MIN(start_epoch) FROM study_sessions")
-    suspend fun getFirstSessionEpoch(): Long?
+    suspend fun getFirstEpoch(): Long?
 
     @Query(
         """

@@ -3,7 +3,7 @@ package com.example.project.ui.stats
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.project.data.AppRepository
+import com.example.project.data.repo.LocalRepository
 import com.example.project.data.dao.GroupStudyTime
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
@@ -32,7 +32,7 @@ data class StatsUIState(
 )
 
 
-class StatsViewModel(private val repo: AppRepository) : ViewModel() {
+class StatsViewModel(private val repo: LocalRepository) : ViewModel() {
     val thisMonth: YearMonth = YearMonth.now()
     private val earliestMonthDeferred = viewModelScope.async(start = CoroutineStart.LAZY) {
         repo.getFirstSessionEpoch()?.toYearMonth()
@@ -135,7 +135,7 @@ class StatsViewModel(private val repo: AppRepository) : ViewModel() {
         }
     }
 
-    class Factory(private val repo: AppRepository) : ViewModelProvider.Factory {
+    class Factory(private val repo: LocalRepository) : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             return StatsViewModel(repo = repo) as T
         }

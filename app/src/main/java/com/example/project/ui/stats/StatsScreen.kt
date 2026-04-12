@@ -18,14 +18,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.project.data.AppRepository
+import com.example.project.data.repo.LocalRepository
 import com.example.project.ui.common.Swipeable
 import java.time.YearMonth
 import java.time.format.TextStyle
 import java.util.Locale
 
 @Composable
-fun StatsScreen(innerPadding: PaddingValues, repo: AppRepository) {
+fun StatsScreen(innerPadding: PaddingValues, repo: LocalRepository) {
     val viewModel: StatsViewModel = viewModel(
         factory = StatsViewModel.Factory(repo)
     )
