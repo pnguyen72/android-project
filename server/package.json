@@ -1,0 +1,23 @@
+{
+	"name": "server",
+	"version": "0.0.1",
+	"type": "module",
+	"dependencies": {
+		"better-sqlite3": "^12.9.0",
+		"drizzle-orm": "^0.45.2",
+		"fastify": "^5.8.4"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.4.11",
+		"@types/better-sqlite3": "^7.6.13",
+		"@types/node": "^25.6.0",
+		"drizzle-kit": "^0.31.10",
+		"tsx": "^4.21.0",
+		"typescript": "^6.0.2"
+	},
+	"scripts": {
+		"prepare": "drizzle-kit push",
+		"dev": "tsx --watch ./src/main.ts",
+		"start": "tsc && node ./dist/main.js"
+	}
+}

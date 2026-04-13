@@ -9,15 +9,15 @@ import io.ktor.client.call.body
 import io.ktor.client.plugins.api.createClientPlugin
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
-import io.ktor.client.request.post
 import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
-import io.ktor.http.encodedPath
 import io.ktor.serialization.gson.gson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 
 private data class SyncPayload(
     val progress: List<QuestionProgressEntity>? = null,
@@ -26,8 +26,7 @@ private data class SyncPayload(
 
 private data class RegisterResponse(val secret: String)
 
-private const val SERVER = "https://PLACEHOLDER/api"
-private const val REGISTER = "$SERVER/register"
+private const val SERVER = "http://10.83.66.181:3000/api"
 private const val PUSH = "$SERVER/push"
 private const val FORCE_PUSH = "$SERVER/force-push"
 private const val PULL = "$SERVER/pull"
@@ -38,10 +37,6 @@ class SyncRepository(private val db: AppDatabase, private val externalScope: Cor
         install(ContentNegotiation) { gson() }
         install(createClientPlugin("SecretHeaderPlugin") {
             onRequest { it, _ ->
-                if (it.url.encodedPath.endsWith("/register")) {
-                    // register doesn't take a secret
-                    return@onRequest
-                }
                 if (secret == null) {
                     throw IllegalStateException("Missing secret for sync request")
                 }
@@ -66,18 +61,16 @@ class SyncRepository(private val db: AppDatabase, private val externalScope: Cor
 
     fun secretFlow() = db.syncPrefDao().secretFlow()
 
+    @OptIn(ExperimentalUuidApi::class)
     suspend fun enableSync(customSecret: String?) {
         if (secret != null) return
 
         if (customSecret != null) {
             setSecret(customSecret)
-        } else try {
-            val response = client.post(REGISTER).body<RegisterResponse>()
-            setSecret(response.secret)
+            pull()
+        } else {
+            setSecret(Uuid.random().toHexString())
             forcePush()
-        } catch (e: Exception) {
-            e.printStackTrace()
-
         }
     }
 
