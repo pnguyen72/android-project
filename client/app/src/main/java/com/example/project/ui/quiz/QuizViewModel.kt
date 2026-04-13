@@ -30,7 +30,7 @@ class QuizViewModel(private val repo: AppRepository, private val groupId: String
     }
 
     private suspend fun loadNextQuestion() {
-        val nextQuestion = repo.local.getNextQuestion(groupId)
+        val nextQuestion = repo.local.nextQuestion(groupId)
         _uiState.update {
             it.copy(
                 currentQuestion = nextQuestion,

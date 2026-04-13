@@ -24,9 +24,8 @@ private data class SyncPayload(
     val sessions: List<StudySessionEntity>? = null,
 )
 
-private data class RegisterResponse(val secret: String)
-
 private const val SERVER = "http://10.83.66.181:3000/api"
+private const val STATUS = "$SERVER/status"
 private const val PUSH = "$SERVER/push"
 private const val FORCE_PUSH = "$SERVER/force-push"
 private const val PULL = "$SERVER/pull"
@@ -48,58 +47,72 @@ class SyncRepository(private val db: AppDatabase, private val externalScope: Cor
     private var secret: String? = null
 
     init {
-        externalScope.launch {
-            secret = getSecret()
-        }
+        externalScope.launch { secret = getSecret() }
     }
 
     private suspend fun getSecret() = db.syncPrefDao().secret()
-    private suspend fun setSecret(it: String) {
-        secret = it
-        db.syncPrefDao().upsert(SyncPrefEntity(it))
+    private suspend fun setSecret(value: String) {
+        db.syncPrefDao().upsert(SyncPrefEntity(value))
     }
 
     fun secretFlow() = db.syncPrefDao().secretFlow()
 
     @OptIn(ExperimentalUuidApi::class)
-    suspend fun enableSync(customSecret: String?) {
-        if (secret != null) return
-
-        if (customSecret != null) {
-            setSecret(customSecret)
-            pull()
+    suspend fun enable(secret: String) = if (this.secret != null) {
+        Result.failure(IllegalStateException("Sync already enabled"))
+    } else try {
+        val isNewAccount = secret.isBlank()
+        val secret = if (isNewAccount) Uuid.random().toHexString() else secret
+        this.secret = secret
+        if (isNewAccount) {
+            forcePush().getOrThrow()
         } else {
-            setSecret(Uuid.random().toHexString())
-            forcePush()
+            pull().getOrThrow()
         }
+        setSecret(secret)
+        Result.success(secret)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        this.secret = null
+        Result.failure(e)
     }
 
-    suspend fun disableSync() {
+    suspend fun disable() {
+        secret = null
         db.syncPrefDao().delete()
     }
 
-    suspend fun forcePush(withProgress: Boolean = true, withSessions: Boolean = true) {
-        val progress = if (!withProgress) null else db.questionProgressDao().get()
+    suspend fun forcePush(withSessions: Boolean = true): Result<Unit> {
+        val progress = db.questionProgressDao().get()
         val sessions = if (!withSessions) null else db.studySessionDao().get()
-
-        try {
+        return try {
             client.put(FORCE_PUSH) {
                 contentType(ContentType.Application.Json)
                 setBody(SyncPayload(progress, sessions))
             }
+            Result.success(Unit)
         } catch (e: Exception) {
             e.printStackTrace()
+            Result.failure(e)
         }
     }
 
-    suspend fun pull() {
-        try {
-            val response = client.get(PULL).body<SyncPayload>()
-            db.questionProgressDao().upsertAll(response.progress ?: emptyList())
-            db.studySessionDao().upsertAll(response.sessions ?: emptyList())
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+    suspend fun pull() = try {
+        val response = client.get(PULL).body<SyncPayload>()
+        db.questionProgressDao().upsertAll(response.progress ?: emptyList())
+        db.studySessionDao().upsertAll(response.sessions ?: emptyList())
+        Result.success(Unit)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        Result.failure(e)
+    }
+
+    suspend fun syncStatus() = try {
+        val response = client.get(STATUS).body<Long?>()
+        Result.success(response)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        Result.failure(e)
     }
 
     fun pushProgress(progress: QuestionProgressEntity) = externalScope.launch {

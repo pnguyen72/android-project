@@ -1,4 +1,4 @@
-package com.example.project.ui.stats
+package com.example.project.ui.common
 
 import androidx.compose.ui.graphics.Color
 import com.example.project.data.entity.StudySessionEntity
@@ -17,15 +17,8 @@ fun Long.toDate(): LocalDate = Instant.ofEpochSecond(this).atZone(zone).toLocalD
 fun Long.toYearMonth(): YearMonth = YearMonth.from(this.toDate())
 
 fun YearMonth.toEpochRange(): LongRange {
-    val start = this
-        .atDay(1)
-        .atStartOfDay(zone)
-        .toEpochSecond()
-    val end = this
-        .plusMonths(1)
-        .atDay(1)
-        .atStartOfDay(zone)
-        .toEpochSecond()
+    val start = this.atDay(1).atStartOfDay(zone).toEpochSecond()
+    val end = this.plusMonths(1).atDay(1).atStartOfDay(zone).toEpochSecond()
     return start until end
 }
 
@@ -42,6 +35,7 @@ fun getThisWeekEpochRange(): LongRange {
     val end = startOfWeek.plusWeeks(1).atStartOfDay(zone).toEpochSecond()
     return start until end
 }
+
 fun getThisMonthEpochRange(): LongRange = YearMonth.now(zone).toEpochRange()
 
 data class Streaks(val current: Int, val longest: Int)
@@ -74,12 +68,24 @@ fun calculateStreaks(activeDates: Set<LocalDate>): Streaks {
     return Streaks(currentStreak, longestStreak)
 }
 
-fun Long.toHumanTime(): String {
+fun Long.toDuration(): String {
     val hours = this / 3600
     val minutes = (this % 3600) / 60
-    return if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m"
+
+    return if (hours > 0) "${hours}h ${minutes}m"
+    else if (minutes > 0) "${minutes}m"
+    else "${this % 60}s"
 }
 
+fun Long?.toRelativeTime(): String {
+    if (this == null) return "never"
+    val difference = System.currentTimeMillis() / 1000 - this
+    return if (difference > 86400) {
+        this.toDate().toString()
+    } else {
+        "${difference.toDuration()} ago"
+    }
+}
 
 fun List<StudySessionEntity>.aggregateByDate() = this.groupBy { session ->
     session.startEpoch.toDate()

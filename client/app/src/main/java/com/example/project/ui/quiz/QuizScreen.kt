@@ -37,9 +37,7 @@ fun QuizScreen(
     repo: AppRepository,
     onQuizComplete: () -> Unit,
 ) {
-    val viewModel: QuizViewModel = viewModel(
-        factory = QuizViewModel.Factory(repo, groupId)
-    )
+    val viewModel: QuizViewModel = viewModel(factory = QuizViewModel.Factory(repo, groupId))
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     if (uiState.isSessionComplete) {
@@ -95,15 +93,12 @@ fun FeedbackCard(isCorrect: Boolean) {
     Card(
         modifier = Modifier
             .width(200.dp)
-            .height(100.dp),
-        colors = CardDefaults.cardColors(
+            .height(100.dp), colors = CardDefaults.cardColors(
             Color(if (isCorrect) CORRECT_COLOR else INCORRECT_COLOR)
-        ),
-        shape = RoundedCornerShape(16.dp)
+        ), shape = RoundedCornerShape(16.dp)
     ) {
         Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
+            modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
         ) {
             Text(
                 text = if (isCorrect) "Correct" else "Incorrect",
@@ -138,8 +133,7 @@ fun QuestionCard(
             elevation = CardDefaults.cardElevation(4.dp)
         ) {
             Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+                modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = prompt,

@@ -28,9 +28,7 @@ fun HomeScreen(
     repo: AppRepository,
     onStartGroup: (QuizGroup) -> Unit,
 ) {
-    val viewModel: HomeViewModel = viewModel(
-        factory = HomeViewModel.Factory(repo)
-    )
+    val viewModel: HomeViewModel = viewModel(factory = HomeViewModel.Factory(repo))
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
 
@@ -76,7 +74,7 @@ private fun GroupCard(group: QuizGroup, onStart: () -> Unit, onReset: () -> Unit
                 )
             }
 
-            Column() {
+            Column {
                 Button(
                     onClick = onStart,
                     modifier = Modifier.fillMaxWidth(),

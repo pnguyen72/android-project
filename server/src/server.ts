@@ -3,9 +3,10 @@ import Database from "better-sqlite3";
 import { eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import { type FastifyReply, type FastifyRequest, fastify } from "fastify";
-import { questionProgress, studySession } from "./schema.js";
+import { questionProgress, studySession, user } from "./schema.js";
 
 const DB_PATH = "server.db";
+const STATUS = "/api/status";
 const PULL = "/api/pull";
 const PUSH = "/api/push";
 const FORCE_PUSH = "/api/force-push";
@@ -19,7 +20,7 @@ const pick = <T extends object, const K extends keyof T>(obj: T, keys: K[]) =>
 
 type ProgressDTO = {
 	questionId: string;
-	lastAttemptTime: number;
+	lastAttemptEpoch: number;
 	isMastered: boolean;
 };
 
@@ -29,13 +30,13 @@ type SessionDTO = {
 	groupId: string;
 };
 
-type SyncPayload = {
-	progress: ProgressDTO[] | null;
-	sessions: SessionDTO[] | null;
+type SyncPayload<T extends "in" | "out"> = {
+	progress: ProgressDTO[] | (T extends "in" ? null : never);
+	sessions: SessionDTO[] | (T extends "in" ? null : never);
 };
 
 const withAuth =
-	<TBody>(handler: (userId: string, payload: TBody) => Promise<unknown>) =>
+	<Body, Reply>(handler: (userId: string, payload: Body) => Promise<Reply>) =>
 	async (request: FastifyRequest, reply: FastifyReply) => {
 		const { authorization: secret } = request.headers;
 		if (!secret) {
@@ -43,9 +44,21 @@ const withAuth =
 		}
 
 		const userId = hash(secret);
-		const response = await handler(userId, request.body as TBody);
+		const response = await handler(userId, request.body as Body);
 		reply.status(200).send(response);
 	};
+
+type Transaction = Parameters<
+	Parameters<ReturnType<typeof drizzle>["transaction"]>[0]
+>[0];
+const updateSyncEpoch = (tx: Transaction, userId: string) =>
+	tx
+		.insert(user)
+		.values({ id: userId, lastSyncEpoch: Math.round(Date.now() / 1000) })
+		.onConflictDoUpdate({
+			target: user.id,
+			set: { lastSyncEpoch: sql`excluded.last_sync_epoch` },
+		});
 
 export function startServer() {
 	const sqlite = new Database(DB_PATH);
@@ -55,12 +68,24 @@ export function startServer() {
 	app.addHook("onClose", sqlite.close);
 
 	app.get(
+		STATUS,
+		withAuth<void, number | null>(
+			async (userId) =>
+				db
+					.select(pick(user, ["lastSyncEpoch"]))
+					.from(user)
+					.where(eq(user.id, userId))
+					.get()?.lastSyncEpoch ?? null,
+		),
+	);
+
+	app.get(
 		PULL,
-		withAuth(async (userId) => ({
+		withAuth<void, SyncPayload<"out">>(async (userId) => ({
 			progress: db
 				.select(
 					// biome-ignore format: one line
-					pick(questionProgress, ["questionId", "lastAttemptTime", "isMastered"]),
+					pick(questionProgress, ["questionId", "lastAttemptEpoch", "isMastered"]),
 				)
 				.from(questionProgress)
 				.where(eq(questionProgress.userId, userId))
@@ -75,8 +100,9 @@ export function startServer() {
 
 	app.put(
 		PUSH,
-		withAuth<SyncPayload>(async (userId, { progress, sessions }) => {
-			await db.transaction(async (tx) => {
+		withAuth<SyncPayload<"in">, void>((userId, { progress, sessions }) =>
+			db.transaction(async (tx) => {
+				await updateSyncEpoch(tx, userId);
 				if (progress?.length) {
 					await tx
 						.insert(questionProgress)
@@ -84,8 +110,8 @@ export function startServer() {
 						.onConflictDoUpdate({
 							target: [questionProgress.userId, questionProgress.questionId],
 							set: {
-								lastAttemptTime: sql`excluded.${questionProgress.lastAttemptTime}`,
-								isMastered: sql`excluded.${questionProgress.isMastered}`,
+								lastAttemptEpoch: sql`excluded.last_attempt_epoch`,
+								isMastered: sql`excluded.is_mastered`,
 							},
 						});
 				}
@@ -95,17 +121,18 @@ export function startServer() {
 						.values(sessions.map((s) => ({ ...s, userId })))
 						.onConflictDoUpdate({
 							target: [studySession.userId, studySession.startEpoch],
-							set: { endEpoch: sql`excluded.${studySession.endEpoch}` },
+							set: { endEpoch: sql`excluded.end_epoch` },
 						});
 				}
-			});
-		}),
+			}),
+		),
 	);
 
 	app.put(
 		FORCE_PUSH,
-		withAuth<SyncPayload>(async (userId, { progress, sessions }) => {
-			await db.transaction(async (tx) => {
+		withAuth<SyncPayload<"in">, void>((userId, { progress, sessions }) =>
+			db.transaction(async (tx) => {
+				await updateSyncEpoch(tx, userId);
 				if (progress) {
 					await tx
 						.delete(questionProgress)
@@ -124,8 +151,8 @@ export function startServer() {
 							.values(sessions.map((s) => ({ ...s, userId })));
 					}
 				}
-			});
-		}),
+			}),
+		),
 	);
 
 	const { PORT } = process.env;

@@ -13,12 +13,12 @@ interface QuestionDao {
         LEFT JOIN question_progress p ON p.question_id = q.id
         WHERE q.group_id = :groupId
           AND IFNULL(p.is_mastered, 0) = 0
-        ORDER BY IFNULL(p.last_attempt_time, 0) ASC
+        ORDER BY IFNULL(p.last_attempt_epoch, 0) ASC
         LIMIT 1
         """
     )
-    suspend fun getNextUnmasteredQuestion(groupId: String): QuestionEntity?
+    suspend fun nextUnmasteredQuestion(groupId: String): QuestionEntity?
 
     @Query("SELECT * FROM questions WHERE id = :questionId LIMIT 1")
-    suspend fun getQuestionById(questionId: String): QuestionEntity?
+    suspend fun questionById(questionId: String): QuestionEntity?
 }

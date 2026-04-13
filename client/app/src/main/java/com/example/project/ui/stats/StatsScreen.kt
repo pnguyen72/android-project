@@ -20,15 +20,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.project.data.repo.LocalRepository
 import com.example.project.ui.common.Swipeable
+import com.example.project.ui.common.toDuration
 import java.time.YearMonth
 import java.time.format.TextStyle
 import java.util.Locale
 
 @Composable
 fun StatsScreen(innerPadding: PaddingValues, repo: LocalRepository) {
-    val viewModel: StatsViewModel = viewModel(
-        factory = StatsViewModel.Factory(repo)
-    )
+    val viewModel: StatsViewModel = viewModel(factory = StatsViewModel.Factory(repo))
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     LazyColumn(
@@ -53,9 +52,9 @@ fun StatsScreen(innerPadding: PaddingValues, repo: LocalRepository) {
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceEvenly
                     ) {
-                        StatItem(label = "Today", value = it.today.toHumanTime())
-                        StatItem(label = "This week", value = it.thisWeek.toHumanTime())
-                        StatItem(label = "This month", value = it.thisMonth.toHumanTime())
+                        StatItem(label = "Today", value = it.today.toDuration())
+                        StatItem(label = "This week", value = it.thisWeek.toDuration())
+                        StatItem(label = "This month", value = it.thisMonth.toDuration())
                     }
                 }
             }

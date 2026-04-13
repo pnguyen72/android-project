@@ -7,11 +7,11 @@ import com.example.project.data.entity.StudySessionEntity
 class LocalRepository(private val db: AppDatabase) {
     fun quizGroupsFlow() = db.quizGroupDao().flow()
 
-    suspend fun getNextQuestion(groupId: String) =
-        db.questionDao().getNextUnmasteredQuestion(groupId)
+    suspend fun nextQuestion(groupId: String) =
+        db.questionDao().nextUnmasteredQuestion(groupId)
 
-    suspend fun getQuestionById(questionId: String) =
-        db.questionDao().getQuestionById(questionId)
+    suspend fun questionById(questionId: String) =
+        db.questionDao().questionById(questionId)
 
     suspend fun updateProgress(progress: QuestionProgressEntity) =
         db.questionProgressDao().upsert(progress)
@@ -21,14 +21,14 @@ class LocalRepository(private val db: AppDatabase) {
     suspend fun updateSession(session: StudySessionEntity) =
         db.studySessionDao().upsert(session)
 
-    suspend fun getStudySessions(epochRange: LongRange? = null) =
+    suspend fun studySessions(epochRange: LongRange? = null) =
         db.studySessionDao().get(epochRange?.first, epochRange?.last)
 
-    suspend fun getStudyTime(epochRange: LongRange) =
-        db.studySessionDao().getTime(epochRange.first, epochRange.last) ?: 0L
+    suspend fun studyTime(epochRange: LongRange) =
+        db.studySessionDao().totalTime(epochRange.first, epochRange.last) ?: 0L
 
-    suspend fun getGroupStudyTimes(epochRange: LongRange) =
-        db.studySessionDao().getGroupTimes(epochRange.first, epochRange.last)
+    suspend fun groupStudyTimes(epochRange: LongRange) =
+        db.studySessionDao().groupTimes(epochRange.first, epochRange.last)
 
-    suspend fun getFirstSessionEpoch() = db.studySessionDao().getFirstEpoch()
+    suspend fun firstSessionEpoch() = db.studySessionDao().firstEpoch()
 }

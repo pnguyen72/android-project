@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.project.data.dao.GroupStudyTime
+import com.example.project.ui.common.toDuration
 import java.util.Locale
 
 data class PieChartSlice(val label: String, val seconds: Long, val color: Color)
@@ -120,7 +121,7 @@ private fun Legend(slices: List<PieChartSlice>, totalSeconds: Long) {
             LegendRow(
                 label = it.label,
                 color = it.color,
-                value = "${it.seconds.toHumanTime()} (${
+                value = "${it.seconds.toDuration()} (${
                     String.format(Locale.getDefault(), "%.1f", percentage)
                 }%)",
             )

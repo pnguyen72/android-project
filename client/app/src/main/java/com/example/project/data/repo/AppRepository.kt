@@ -18,7 +18,7 @@ class AppRepository(private val db: AppDatabase, private val externalScope: Coro
     }
 
     suspend fun submitAnswer(questionId: String, userAnswerTrue: Boolean): Boolean {
-        val question = local.getQuestionById(questionId) ?: return false
+        val question = local.questionById(questionId) ?: return false
         val isCorrect = question.answerTrue == userAnswerTrue
 
         val progress = if (isCorrect) {
@@ -30,7 +30,7 @@ class AppRepository(private val db: AppDatabase, private val externalScope: Coro
             QuestionProgressEntity(
                 questionId = question.id,
                 isMastered = false,
-                lastAttemptTime = System.currentTimeMillis()
+                lastAttemptEpoch = System.currentTimeMillis()
             )
         }
         local.updateProgress(progress)

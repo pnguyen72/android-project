@@ -29,7 +29,7 @@ interface StudySessionDao {
     suspend fun get(startEpoch: Long? = null, endEpoch: Long? = null): List<StudySessionEntity>
 
     @Query("SELECT MIN(start_epoch) FROM study_sessions")
-    suspend fun getFirstEpoch(): Long?
+    suspend fun firstEpoch(): Long?
 
     @Query(
         """
@@ -39,7 +39,7 @@ interface StudySessionDao {
           AND start_epoch <= :endEpoch
         """
     )
-    suspend fun getTime(startEpoch: Long, endEpoch: Long): Long?
+    suspend fun totalTime(startEpoch: Long, endEpoch: Long): Long?
 
     @Query(
         """
@@ -53,5 +53,5 @@ interface StudySessionDao {
         ORDER BY g.id ASC
         """
     )
-    suspend fun getGroupTimes(startEpoch: Long, endEpoch: Long): List<GroupStudyTime>
+    suspend fun groupTimes(startEpoch: Long, endEpoch: Long): List<GroupStudyTime>
 }
