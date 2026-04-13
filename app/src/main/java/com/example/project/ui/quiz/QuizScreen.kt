@@ -1,16 +1,27 @@
 package com.example.project.ui.quiz
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -22,6 +33,7 @@ import com.example.project.ui.common.Swipeable
 fun QuizScreen(
     innerPadding: PaddingValues,
     groupId: String,
+    groupName: String,
     repo: AppRepository,
     onQuizComplete: () -> Unit,
 ) {
@@ -41,27 +53,69 @@ fun QuizScreen(
         modifier = Modifier
             .fillMaxSize()
             .padding(innerPadding)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(24.dp)
+            .padding(16.dp)
     ) {
-        val currentQuestion = uiState.currentQuestion ?: return@Column
+        Text(
+            "Quiz: $groupName",
+            style = MaterialTheme.typography.headlineSmall,
+        )
 
-        Text(text = "Swipe left for False, right for True")
-        if (uiState.isCorrect != null) {
-            Text(
-                text = if (uiState.isCorrect == true) "Correct" else "Incorrect",
-                modifier = Modifier.fillMaxWidth(),
-            )
-        } else if (!uiState.isAnswered) {
-            QuestionCard(
-                questionId = currentQuestion.id,
-                prompt = currentQuestion.prompt,
-                onAnswer = viewModel::submitAnswer
-            )
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            val currentQuestion = uiState.currentQuestion ?: return@Column
+
+            if (uiState.isCorrect != null) {
+                FeedbackCard(uiState.isCorrect == true)
+            } else if (!uiState.isAnswered) {
+                Text(
+                    text = "Swipe left for False, right for True",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+                QuestionCard(
+                    questionId = currentQuestion.id,
+                    prompt = currentQuestion.prompt,
+                    onAnswer = viewModel::submitAnswer
+                )
+            }
         }
     }
 }
 
+const val CORRECT_COLOR = 0xFF4CAF50
+const val INCORRECT_COLOR = 0xFFE53935
+
+@Composable
+fun FeedbackCard(isCorrect: Boolean) {
+    Card(
+        modifier = Modifier
+            .width(200.dp)
+            .height(100.dp),
+        colors = CardDefaults.cardColors(
+            Color(if (isCorrect) CORRECT_COLOR else INCORRECT_COLOR)
+        ),
+        shape = RoundedCornerShape(16.dp)
+    ) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = if (isCorrect) "Correct" else "Incorrect",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.headlineMedium
+            )
+        }
+    }
+}
 
 @Composable
 fun QuestionCard(
@@ -71,10 +125,29 @@ fun QuestionCard(
 ) {
     Swipeable(
         key = questionId,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .fillMaxHeight(0.7f),
         onSwipeRight = { onAnswer(true) },
         onSwipeLeft = { onAnswer(false) },
     ) {
-        Text(text = prompt, modifier = Modifier.fillMaxWidth())
+        Card(
+            modifier = Modifier.fillMaxSize(),
+            colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceVariant),
+            shape = RoundedCornerShape(16.dp),
+            elevation = CardDefaults.cardElevation(4.dp)
+        ) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = prompt,
+                    style = MaterialTheme.typography.headlineMedium,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
     }
 }

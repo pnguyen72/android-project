@@ -17,8 +17,8 @@ import androidx.navigation.navArgument
 import com.example.project.data.repo.AppRepository
 import com.example.project.ui.home.HomeScreen
 import com.example.project.ui.quiz.QuizScreen
-import com.example.project.ui.sync.SyncScreen
 import com.example.project.ui.stats.StatsScreen
+import com.example.project.ui.sync.SyncScreen
 
 data class BottomDestination(val route: String, val label: String)
 
@@ -95,11 +95,12 @@ fun AppNavHost(
             ),
         ) { backStackEntry ->
             val groupId = backStackEntry.arguments?.getString("groupId")
-            if (groupId == null) {
+            val groupName = backStackEntry.arguments?.getString("groupName")
+            if (groupId == null || groupName == null) {
                 LaunchedEffect(Unit) { navController.popBackStack() }
                 return@composable
             }
-            QuizScreen(innerPadding, groupId, repo) {
+            QuizScreen(innerPadding, groupId, groupName, repo) {
                 navController.popBackStack(route = AppRoutes.HOME, inclusive = false)
             }
         }

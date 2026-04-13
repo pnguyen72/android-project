@@ -20,14 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.project.data.dao.GroupStudyTime
 import java.util.Locale
 
-data class PieChartSlice(
-    val label: String, val seconds: Long, val color: Color
-)
+data class PieChartSlice(val label: String, val seconds: Long, val color: Color)
 
 private val colors = listOf(
     Color(0xFF1F77B4),
@@ -42,55 +41,30 @@ private val colors = listOf(
     Color(0xFF17BECF),
 )
 
+private val CHART_SIZE = 200.dp
+private val LEGEND_WIDTH = 300.dp
+
 @Composable
 fun PieChart(groups: List<GroupStudyTime>) {
-    val slices = groups.filter { it.time > 0L }.sortedByDescending { it.time }.take(colors.size)
+    val slices = groups
+        .filter { it.seconds > 0L }
+        .sortedByDescending { it.seconds }
+        .take(colors.size)
         .mapIndexed { index, it ->
             PieChartSlice(
                 label = it.groupName,
-                seconds = it.time,
+                seconds = it.seconds,
                 color = colors[index],
             )
         }
     val totalSeconds = slices.sumOf { it.seconds }
-    if (totalSeconds == 0L) return
-
-    val chart = @Composable {
-        Canvas(
-            modifier = Modifier
-                .width(240.dp)
-                .aspectRatio(1f)
-        ) {
-            var startAngle = -90f
-            slices.forEach {
-                val sweepAngle = (it.seconds.toFloat() / totalSeconds.toFloat()) * 360f
-                drawArc(
-                    color = it.color,
-                    startAngle = startAngle,
-                    sweepAngle = sweepAngle,
-                    useCenter = true,
-                )
-                startAngle += sweepAngle
-            }
-        }
-    }
-
-    val legend = @Composable { ->
-        Column(
-            modifier = Modifier.width(300.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            slices.forEach {
-                val percentage = (it.seconds.toFloat() / totalSeconds.toFloat()) * 100f
-                PieLegendRow(
-                    label = it.label,
-                    color = it.color,
-                    value = "${it.seconds.toHumanTime()} (${
-                        String.format(Locale.getDefault(), "%.1f", percentage)
-                    }%)",
-                )
-            }
-        }
+    if (totalSeconds == 0L) {
+        Text(
+            text = "No data available",
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center
+        )
     }
 
     if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
@@ -99,8 +73,8 @@ fun PieChart(groups: List<GroupStudyTime>) {
             horizontalArrangement = Arrangement.spacedBy(36.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            chart()
-            legend()
+            Chart(slices, totalSeconds)
+            Legend(slices, totalSeconds)
         }
     } else {
         Column(
@@ -108,14 +82,54 @@ fun PieChart(groups: List<GroupStudyTime>) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            chart()
-            legend()
+            Chart(slices, totalSeconds)
+            Legend(slices, totalSeconds)
         }
     }
 }
 
 @Composable
-private fun PieLegendRow(label: String, color: Color, value: String) {
+private fun Chart(slices: List<PieChartSlice>, totalSeconds: Long) {
+    Canvas(
+        modifier = Modifier
+            .width(CHART_SIZE)
+            .aspectRatio(1f)
+    ) {
+        var startAngle = -90f
+        slices.forEach {
+            val sweepAngle = (it.seconds.toFloat() / totalSeconds.toFloat()) * 360f
+            drawArc(
+                color = it.color,
+                startAngle = startAngle,
+                sweepAngle = sweepAngle,
+                useCenter = true,
+            )
+            startAngle += sweepAngle
+        }
+    }
+}
+
+@Composable
+private fun Legend(slices: List<PieChartSlice>, totalSeconds: Long) {
+    Column(
+        modifier = Modifier.width(LEGEND_WIDTH),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        slices.forEach {
+            val percentage = (it.seconds.toFloat() / totalSeconds.toFloat()) * 100f
+            LegendRow(
+                label = it.label,
+                color = it.color,
+                value = "${it.seconds.toHumanTime()} (${
+                    String.format(Locale.getDefault(), "%.1f", percentage)
+                }%)",
+            )
+        }
+    }
+}
+
+@Composable
+private fun LegendRow(label: String, color: Color, value: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,

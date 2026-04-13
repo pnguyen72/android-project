@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import java.time.YearMonth
 
 @Composable
 fun Heatmap(heatLevels: List<HeatLevel?>) {
@@ -28,7 +30,7 @@ fun Heatmap(heatLevels: List<HeatLevel?>) {
                     Box(
                         Modifier
                             .weight(1f, fill = false)
-                            .width(32.dp)
+                            .width(24.dp)
                             .aspectRatio(1f)
                             .background(
                                 color = heatLevels[row * 7 + col]?.color ?: Color.Transparent,

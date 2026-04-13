@@ -5,7 +5,7 @@ import androidx.room.Query
 import androidx.room.Upsert
 import com.example.project.data.entity.StudySessionEntity
 
-data class GroupStudyTime(val groupName: String, val time: Long)
+data class GroupStudyTime(val groupName: String, val seconds: Long)
 
 @Dao
 interface StudySessionDao {
@@ -44,13 +44,13 @@ interface StudySessionDao {
     @Query(
         """
         SELECT g.name AS groupName,
-               COALESCE(SUM(s.end_epoch - s.start_epoch), 0) AS time
+               COALESCE(SUM(s.end_epoch - s.start_epoch), 0) AS seconds
         FROM study_sessions s
         JOIN quiz_groups g ON g.id = s.group_id
         WHERE s.start_epoch >= :startEpoch
           AND s.start_epoch <= :endEpoch
         GROUP BY g.id
-        ORDER BY time DESC, g.id ASC
+        ORDER BY g.id ASC
         """
     )
     suspend fun getGroupTimes(startEpoch: Long, endEpoch: Long): List<GroupStudyTime>

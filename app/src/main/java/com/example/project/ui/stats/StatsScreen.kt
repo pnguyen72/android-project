@@ -78,8 +78,9 @@ fun StatsScreen(innerPadding: PaddingValues, repo: LocalRepository) {
 
         uiState.heatmap?.let {
             item {
-                Column {
-                    StatTitle("Heatmap")
+                StatTitle("Heatmap")
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    MonthTitle(it.month)
                     Swipeable(
                         key = it.month,
                         modifier = Modifier.fillMaxWidth(),
@@ -87,20 +88,17 @@ fun StatsScreen(innerPadding: PaddingValues, repo: LocalRepository) {
                         canSwipeLeft = it.hasNextMonth,
                         onSwipeRight = viewModel.heatmap::toPrevMonth,
                         onSwipeLeft = viewModel.heatmap::toNextMonth,
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            MonthTitle(it.month)
-                            Heatmap(it.data)
-                        }
-                    }
+                    ) { Heatmap(it.data) }
                 }
+
             }
         }
 
         uiState.pieChart?.let {
             item {
-                Column {
-                    StatTitle("Study time by group")
+                StatTitle("Study time by group")
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    MonthTitle(it.month)
                     Swipeable(
                         key = it.month,
                         modifier = Modifier.fillMaxWidth(),
@@ -108,13 +106,9 @@ fun StatsScreen(innerPadding: PaddingValues, repo: LocalRepository) {
                         canSwipeLeft = it.hasNextMonth,
                         onSwipeRight = viewModel.pieChart::toPrevMonth,
                         onSwipeLeft = viewModel.pieChart::toNextMonth,
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            MonthTitle(it.month)
-                            PieChart(it.data)
-                        }
-                    }
+                    ) { PieChart(it.data) }
                 }
+
             }
         }
     }
@@ -144,7 +138,9 @@ fun MonthTitle(yearMonth: YearMonth) {
     val monthName = yearMonth.month.getDisplayName(TextStyle.FULL, Locale.getDefault())
     Text(
         text = "$monthName ${yearMonth.year} (swipe to change)",
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 12.dp),
         style = MaterialTheme.typography.bodyMedium,
         textAlign = TextAlign.Center,
         color = MaterialTheme.colorScheme.onSurfaceVariant,

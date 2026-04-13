@@ -19,8 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.project.data.repo.AppRepository
 import com.example.project.data.dao.QuizGroup
+import com.example.project.data.repo.AppRepository
 
 @Composable
 fun HomeScreen(
@@ -63,8 +63,8 @@ private fun GroupCard(group: QuizGroup, onStart: () -> Unit, onReset: () -> Unit
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(text = group.name, style = MaterialTheme.typography.titleMedium)
             Text(text = group.description, style = MaterialTheme.typography.bodyMedium)
@@ -76,17 +76,21 @@ private fun GroupCard(group: QuizGroup, onStart: () -> Unit, onReset: () -> Unit
                 )
             }
 
-            Button(
-                onClick = onStart,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = group.remainingQuestions > 0
-            ) {
-                Text(text = if (group.remainingQuestions > 0) "Start group" else "Completed")
-            }
-
-            if (group.masteredQuestions > 0) {
-                OutlinedButton(onClick = onReset, modifier = Modifier.fillMaxWidth()) {
-                    Text(text = "Reset progress")
+            Column() {
+                Button(
+                    onClick = onStart,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = group.remainingQuestions > 0
+                ) {
+                    Text(if (group.remainingQuestions > 0) "Start group" else "Completed")
+                }
+                if (group.masteredQuestions > 0) {
+                    OutlinedButton(
+                        onClick = onReset,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text("Reset progress")
+                    }
                 }
             }
         }

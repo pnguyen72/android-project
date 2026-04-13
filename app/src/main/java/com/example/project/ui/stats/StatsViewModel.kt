@@ -3,8 +3,8 @@ package com.example.project.ui.stats
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.project.data.repo.LocalRepository
 import com.example.project.data.dao.GroupStudyTime
+import com.example.project.data.repo.LocalRepository
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -78,10 +78,10 @@ class StatsViewModel(private val repo: LocalRepository) : ViewModel() {
         abstract suspend fun loadMonthData(month: YearMonth, hasPrev: Boolean, hasNext: Boolean)
 
         suspend fun changeMonth(month: YearMonth) {
-            val earliestMonth = earliestMonthDeferred.await()
+            val earliestMonth = earliestMonthDeferred.await() ?: return
             loadMonthData(
                 month,
-                hasPrev = earliestMonth != null && month > earliestMonth,
+                hasPrev = month > earliestMonth,
                 hasNext = month < thisMonth
             )
         }
@@ -103,20 +103,19 @@ class StatsViewModel(private val repo: LocalRepository) : ViewModel() {
         override val state get() = uiState.value.heatmap
 
         override suspend fun loadMonthData(month: YearMonth, hasPrev: Boolean, hasNext: Boolean) {
-            val dailyDuration = repo.getStudySessions(month.toEpochRange()).aggregateByDate()
+            val dailyDuration = repo
+                .getStudySessions(month.toEpochRange())
+                .aggregateByDate()
             val heatLevels = month.toCalendarGrid().map { date ->
                 if (date == null) null else dailyDuration[date].toHeatLevel()
             }
-            _uiState.update {
-                it.copy(
-                    heatmap = MonthlyState(
-                        month = month,
-                        data = heatLevels,
-                        hasPrevMonth = hasPrev,
-                        hasNextMonth = hasNext
-                    )
-                )
-            }
+            val heatmap = MonthlyState(
+                month = month,
+                data = heatLevels,
+                hasPrevMonth = hasPrev,
+                hasNextMonth = hasNext
+            )
+            _uiState.update { it.copy(heatmap = heatmap) }
         }
     }
 
