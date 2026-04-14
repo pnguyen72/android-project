@@ -43,7 +43,6 @@ fun Heatmap(heatLevels: List<HeatLevel?>) {
     }
 }
 
-
 private fun HeatLevel?.getColor(isDark: Boolean) = if (this == null) Color.Transparent
 else when (this) {
     HeatLevel.NONE -> if (isDark) Color(0xFF333333) else Color(0xFFDDDDDD)

@@ -35,12 +35,10 @@ fun Long?.toHeatLevel(): HeatLevel = when {
 
 data class StudyTime(val today: Long, val thisWeek: Long, val thisMonth: Long)
 
-data class MonthlyState<T>(
-    val month: YearMonth,
-    val hasPrevMonth: Boolean,
-    val hasNextMonth: Boolean,
-    val data: T,
-)
+data class MonthlyState<T>(val data: T, val month: YearMonth, val earliestMonth: YearMonth?) {
+    val hasPrevMonth get() = earliestMonth != null && month > earliestMonth
+    val hasNextMonth get() = month < YearMonth.now()
+}
 
 data class StatsUIState(
     val heatmap: MonthlyState<List<HeatLevel?>>? = null,
@@ -52,7 +50,7 @@ data class StatsUIState(
 
 class StatsViewModel(private val repo: LocalRepository) : ViewModel() {
     val thisMonth: YearMonth = YearMonth.now()
-    private val earliestMonthDeferred = viewModelScope.async(start = CoroutineStart.LAZY) {
+    private val earliestMonth = viewModelScope.async(start = CoroutineStart.LAZY) {
         repo.firstSessionEpoch()?.toYearMonth()
     }
 
@@ -93,14 +91,7 @@ class StatsViewModel(private val repo: LocalRepository) : ViewModel() {
         val hasPrevMonth get() = state?.hasPrevMonth == true
         val hasNextMonth get() = state?.hasNextMonth == true
 
-        abstract suspend fun loadMonthData(month: YearMonth, hasPrev: Boolean, hasNext: Boolean)
-
-        suspend fun changeMonth(month: YearMonth) {
-            val earliestMonth = earliestMonthDeferred.await() ?: return
-            loadMonthData(
-                month, hasPrev = month > earliestMonth, hasNext = month < thisMonth
-            )
-        }
+        abstract suspend fun changeMonth(month: YearMonth)
 
         fun toPrevMonth() {
             if (hasPrevMonth) {
@@ -118,14 +109,12 @@ class StatsViewModel(private val repo: LocalRepository) : ViewModel() {
     inner class Heatmap : MonthlyComponent() {
         override val state get() = uiState.value.heatmap
 
-        override suspend fun loadMonthData(month: YearMonth, hasPrev: Boolean, hasNext: Boolean) {
+        override suspend fun changeMonth(month: YearMonth) {
             val dailyDuration = repo.studySessions(month.toEpochRange()).aggregateByDate()
             val heatLevels = month.toCalendarGrid().map { date ->
                 if (date == null) null else dailyDuration[date].toHeatLevel()
             }
-            val heatmap = MonthlyState(
-                month = month, data = heatLevels, hasPrevMonth = hasPrev, hasNextMonth = hasNext
-            )
+            val heatmap = MonthlyState(data = heatLevels, month, earliestMonth.await())
             _uiState.update { it.copy(heatmap = heatmap) }
         }
     }
@@ -133,15 +122,10 @@ class StatsViewModel(private val repo: LocalRepository) : ViewModel() {
     inner class PieChart : MonthlyComponent() {
         override val state get() = uiState.value.pieChart
 
-        override suspend fun loadMonthData(month: YearMonth, hasPrev: Boolean, hasNext: Boolean) {
-            val data = repo.groupStudyTimes(month.toEpochRange())
-            _uiState.update {
-                it.copy(
-                    pieChart = MonthlyState(
-                        month = month, data = data, hasPrevMonth = hasPrev, hasNextMonth = hasNext
-                    )
-                )
-            }
+        override suspend fun changeMonth(month: YearMonth) {
+            val slices = repo.groupStudyTimes(month.toEpochRange())
+            val pieChart = MonthlyState(data = slices, month, earliestMonth.await())
+            _uiState.update { it.copy(pieChart = pieChart) }
         }
     }
 

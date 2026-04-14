@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey
 
 @Entity(
     tableName = "questions",
-    indices = [Index(value = ["group_id"])]
+    indices = [Index(value = ["group_id"])],
 )
 data class QuestionEntity(
     @PrimaryKey

@@ -7,13 +7,11 @@ import androidx.room.PrimaryKey
 
 @Entity(
     tableName = "question_progress",
-    foreignKeys = [
-        ForeignKey(
-            entity = QuestionEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["question_id"]
-        )
-    ]
+    foreignKeys = [ForeignKey(
+        entity = QuestionEntity::class,
+        parentColumns = ["id"],
+        childColumns = ["question_id"],
+    )],
 )
 data class QuestionProgressEntity(
     @PrimaryKey

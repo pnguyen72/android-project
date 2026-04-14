@@ -56,7 +56,7 @@ fun SyncScreen(innerPadding: PaddingValues, repo: SyncRepository) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(36.dp)
     ) {
-        Text(text = "Sync", style = MaterialTheme.typography.headlineSmall)
+        Text("Sync", style = MaterialTheme.typography.headlineSmall)
 
         if (!uiState.isSecretLoaded) {
             return@Column
@@ -106,7 +106,7 @@ fun SyncScreen(innerPadding: PaddingValues, repo: SyncRepository) {
 
         val serverStatus = uiState.serverStatus
         if (serverStatus == null) {
-            Text(text = "Server unreachable.", color = MaterialTheme.colorScheme.error)
+            Text("Server unreachable.", color = MaterialTheme.colorScheme.error)
             return@Column
         }
 

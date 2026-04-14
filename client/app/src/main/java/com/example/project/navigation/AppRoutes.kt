@@ -1,6 +1,7 @@
 package com.example.project.navigation
 
 import android.net.Uri
+import com.example.project.data.dao.QuizGroup
 
 object AppRoutes {
     const val HOME = "home"
@@ -8,8 +9,5 @@ object AppRoutes {
     const val SYNC = "sync"
     const val QUIZ = "quiz/{groupId}?groupName={groupName}"
 
-    fun quiz(groupId: String, groupName: String): String {
-        val encodedName = Uri.encode(groupName)
-        return "quiz/$groupId?groupName=$encodedName"
-    }
+    fun quiz(group: QuizGroup) = "quiz/${group.id}?groupName=${Uri.encode(group.name)}"
 }

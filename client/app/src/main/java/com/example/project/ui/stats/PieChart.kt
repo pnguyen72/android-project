@@ -46,24 +46,25 @@ private val CHART_SIZE = 200.dp
 private val LEGEND_WIDTH = 300.dp
 
 @Composable
-fun PieChart(groups: List<GroupStudyTime>) {
-    val slices = groups
+fun PieChart(slices: List<GroupStudyTime>) {
+    val slices = slices
+        .asSequence()
         .filter { it.seconds > 0L }
-        .sortedByDescending { it.seconds }
+        .withIndex()
+        .sortedByDescending { it.value.seconds }
         .take(colors.size)
+        .sortedBy { it.index }
         .mapIndexed { index, it ->
             PieChartSlice(
-                label = it.groupName,
-                seconds = it.seconds,
+                label = it.value.groupName,
+                seconds = it.value.seconds,
                 color = colors[index],
             )
-        }
+        }.toList()
     val totalSeconds = slices.sumOf { it.seconds }
     if (totalSeconds == 0L) {
         Text(
-            text = "No data available",
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center
+            "No data available", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center
         )
     }
 
@@ -143,7 +144,7 @@ private fun LegendRow(label: String, color: Color, value: String) {
         )
 
         Text(
-            text = label,
+            label,
             modifier = Modifier.weight(1f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -151,7 +152,7 @@ private fun LegendRow(label: String, color: Color, value: String) {
         )
 
         Text(
-            text = value,
+            value,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

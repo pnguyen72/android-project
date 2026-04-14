@@ -30,7 +30,7 @@ class AppRepository(private val db: AppDatabase, private val externalScope: Coro
             QuestionProgressEntity(
                 questionId = question.id,
                 isMastered = false,
-                lastAttemptEpoch = System.currentTimeMillis()
+                lastAttemptEpoch = System.currentTimeMillis() / 1000
             )
         }
         local.updateProgress(progress)

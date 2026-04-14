@@ -30,84 +30,81 @@ fun StatsScreen(innerPadding: PaddingValues, repo: LocalRepository) {
     val viewModel: StatsViewModel = viewModel(factory = StatsViewModel.Factory(repo))
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    LazyColumn(
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(innerPadding)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(36.dp)
     ) {
-        item {
-            Text(
-                text = "Statistics",
-                style = MaterialTheme.typography.headlineSmall,
-            )
-        }
+        Text("Statistics", style = MaterialTheme.typography.headlineSmall)
 
-        uiState.studyTime?.let {
-            item {
-                Column {
-                    StatTitle("Study time")
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly
-                    ) {
-                        StatItem(label = "Today", value = it.today.toDuration())
-                        StatItem(label = "This week", value = it.thisWeek.toDuration())
-                        StatItem(label = "This month", value = it.thisMonth.toDuration())
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(36.dp)) {
+            uiState.studyTime?.let {
+                item {
+                    Column {
+                        StatTitle("Study time")
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            StatItem(label = "Today", value = it.today.toDuration())
+                            StatItem(label = "This week", value = it.thisWeek.toDuration())
+                            StatItem(label = "This month", value = it.thisMonth.toDuration())
+                        }
                     }
                 }
             }
-        }
 
-        uiState.streaks?.let {
-            item {
-                Column {
-                    StatTitle("Streaks")
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly
-                    ) {
-                        StatItem(label = "Current", value = "${it.current} days")
-                        StatItem(label = "Longest", value = "${it.longest} days")
+            uiState.streaks?.let {
+                item {
+                    Column {
+                        StatTitle("Streaks")
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            StatItem(label = "Current", value = "${it.current} days")
+                            StatItem(label = "Longest", value = "${it.longest} days")
+                        }
                     }
                 }
             }
-        }
 
-        uiState.heatmap?.let {
-            item {
-                StatTitle("Heatmap")
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    MonthTitle(it.month)
-                    Swipeable(
-                        key = it.month,
-                        modifier = Modifier.fillMaxWidth(),
-                        canSwipeRight = it.hasPrevMonth,
-                        canSwipeLeft = it.hasNextMonth,
-                        onSwipeRight = viewModel.heatmap::toPrevMonth,
-                        onSwipeLeft = viewModel.heatmap::toNextMonth,
-                    ) { Heatmap(it.data) }
+            uiState.heatmap?.let {
+                item {
+                    StatTitle("Heatmap")
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        MonthTitle(it.month)
+                        Swipeable(
+                            key = it.month,
+                            modifier = Modifier.fillMaxWidth(),
+                            canSwipeRight = it.hasPrevMonth,
+                            canSwipeLeft = it.hasNextMonth,
+                            onSwipeRight = viewModel.heatmap::toPrevMonth,
+                            onSwipeLeft = viewModel.heatmap::toNextMonth,
+                        ) { Heatmap(it.data) }
+                    }
+
                 }
-
             }
-        }
 
-        uiState.pieChart?.let {
-            item {
-                StatTitle("Study time by group")
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    MonthTitle(it.month)
-                    Swipeable(
-                        key = it.month,
-                        modifier = Modifier.fillMaxWidth(),
-                        canSwipeRight = it.hasPrevMonth,
-                        canSwipeLeft = it.hasNextMonth,
-                        onSwipeRight = viewModel.pieChart::toPrevMonth,
-                        onSwipeLeft = viewModel.pieChart::toNextMonth,
-                    ) { PieChart(it.data) }
+            uiState.pieChart?.let {
+                item {
+                    StatTitle("Study time by group")
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        MonthTitle(it.month)
+                        Swipeable(
+                            key = it.month,
+                            modifier = Modifier.fillMaxWidth(),
+                            canSwipeRight = it.hasPrevMonth,
+                            canSwipeLeft = it.hasNextMonth,
+                            onSwipeRight = viewModel.pieChart::toPrevMonth,
+                            onSwipeLeft = viewModel.pieChart::toNextMonth,
+                        ) { PieChart(it.data) }
+                    }
+
                 }
-
             }
         }
     }
@@ -116,7 +113,7 @@ fun StatsScreen(innerPadding: PaddingValues, repo: LocalRepository) {
 @Composable
 fun StatTitle(text: String) {
     Text(
-        text = text,
+        text,
         style = MaterialTheme.typography.titleMedium,
         modifier = Modifier.padding(bottom = 12.dp)
 
@@ -126,8 +123,8 @@ fun StatTitle(text: String) {
 @Composable
 fun StatItem(label: String, value: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = label, style = MaterialTheme.typography.bodySmall)
-        Text(text = value, style = MaterialTheme.typography.bodyLarge)
+        Text(label, style = MaterialTheme.typography.bodySmall)
+        Text(value, style = MaterialTheme.typography.bodyLarge)
     }
 }
 
@@ -136,7 +133,7 @@ fun StatItem(label: String, value: String) {
 fun MonthTitle(yearMonth: YearMonth) {
     val monthName = yearMonth.month.getDisplayName(TextStyle.FULL, Locale.getDefault())
     Text(
-        text = "$monthName ${yearMonth.year} (swipe to change)",
+        "$monthName ${yearMonth.year} (swipe to change)",
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 12.dp),

@@ -49,7 +49,7 @@ fun Swipeable(
         targetValue = offsetX, animationSpec = if (isDragging) {
             snap()
         } else {
-            spring(dampingRatio = CARD_SPRING_DAMPING_RATIO, stiffness = CARD_SPRING_STIFFNESS)
+            spring(CARD_SPRING_DAMPING_RATIO, CARD_SPRING_STIFFNESS)
         }, label = "swipeableItemOffsetX"
     )
     val animatedAlpha by animateFloatAsState(
@@ -80,9 +80,7 @@ fun Swipeable(
                 totalDrag += dragAmount
                 offsetX += dragAmount
                 val fadeDistance = (widthPx * CARD_FADE_DISTANCE_FACTOR).coerceAtLeast(1f)
-                alpha = (1f - (offsetX.absoluteValue / fadeDistance)).coerceIn(
-                    CARD_MIN_ALPHA, 1f
-                )
+                alpha = (1f - (offsetX.absoluteValue / fadeDistance)).coerceIn(CARD_MIN_ALPHA, 1f)
             }, onDragEnd = {
                 isDragging = false
                 val dismissDistance = widthPx * CARD_DISMISS_DISTANCE_FACTOR

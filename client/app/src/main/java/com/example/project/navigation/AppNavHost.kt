@@ -50,10 +50,7 @@ fun MainNavBar(navController: NavHostController) {
                 icon = it.icon,
                 label = { Text(it.label) },
                 onClick = {
-                    navController.navigate(it.route) {
-                        popUpTo(AppRoutes.HOME)
-                        launchSingleTop = true
-                    }
+                    if (currentRoute != it.route) navController.navigate(it.route)
                 },
             )
         }
@@ -75,7 +72,7 @@ fun QuizNavBar(navController: NavHostController) {
             selected = true,
             icon = { Icon(Icons.Filled.Quiz, null) },
             label = { Text(groupName) },
-            onClick = { /* Already on the quiz screen, so do nothing on click */ },
+            onClick = { /* Already on the quiz screen */ },
         )
     }
 }
@@ -89,9 +86,7 @@ fun AppNavHost(
     NavHost(navController, startDestination = AppRoutes.HOME) {
         composable(route = AppRoutes.HOME) {
             HomeScreen(innerPadding, repo) {
-                navController.navigate(
-                    AppRoutes.quiz(it.id, it.name)
-                )
+                navController.navigate(AppRoutes.quiz(it))
             }
         }
 

@@ -54,10 +54,7 @@ fun QuizScreen(
             .padding(innerPadding)
             .padding(16.dp)
     ) {
-        Text(
-            "Quiz: $groupName",
-            style = MaterialTheme.typography.headlineSmall,
-        )
+        Text(groupName, style = MaterialTheme.typography.headlineSmall)
 
         Column(
             modifier = Modifier.fillMaxSize(),
@@ -70,7 +67,7 @@ fun QuizScreen(
                 FeedbackCard(uiState.isCorrect == true)
             } else if (!uiState.isAnswered) {
                 Text(
-                    text = "Swipe left for False, right for True",
+                    "Swipe left for False, right for True",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -106,9 +103,14 @@ fun QuestionCard(
             shape = RoundedCornerShape(16.dp),
             elevation = CardDefaults.cardElevation(4.dp)
         ) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                contentAlignment = Alignment.Center
+            ) {
                 Text(
-                    text = prompt,
+                    prompt,
                     style = MaterialTheme.typography.headlineMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
@@ -137,7 +139,7 @@ fun FeedbackCard(isCorrect: Boolean) {
     ) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(
-                text = if (isCorrect) "Correct" else "Incorrect",
+                if (isCorrect) "Correct" else "Incorrect",
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
