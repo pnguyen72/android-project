@@ -1,0 +1,436 @@
+{
+  "05_01": {
+    "question": "These display decision logic (IF statements) as a set of nodes (questions) and branches (answers).",
+    "choices": {
+      "A": { "choice": "Logic diagrams" },
+      "B": { "choice": "If-then-else diagrams" },
+      "C": { "choice": "Decision trees", "correct": true },
+      "D": { "choice": "Process diagrams" },
+      "E": { "choice": "Decision diagrams" }
+    }
+  },
+  "05_02": {
+    "question": "A bundle is an activity or a function that is performed for some specific business reason.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's a process. \"Bundle\" is not a thing."
+  },
+  "05_03": {
+    "question": "A single fact, such as Order ID (sometimes called a data element), or a logical collection of several facts (e.g., new shop work order).",
+    "choices": {
+      "A": { "choice": "Database" },
+      "B": { "choice": "Data store" },
+      "C": { "choice": "Data file" },
+      "D": { "choice": "Data flow", "correct": true }
+    },
+    "multiSelect": true
+  },
+  "05_04": {
+    "question": "An external entity is a person, organization, organization unit, or system that is external to the system and never interacts with it.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's not true that an external entity never interacts with the system."
+  },
+  "05_05": {
+    "question": "All data stores must have at least one input data flow.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_06": {
+    "question": "Use cases contain all the information needed to build one part of a process model.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Use case only shows what the process looks like from the outside. It doesn't tell you how things work inside."
+  },
+  "05_07": {
+    "question": "Processes must be computerized.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Processes can either be conputerized or manual."
+  },
+  "05_08": {
+    "question": "Process models have just recently become a part of structured systems analysis and design techniques.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "05_09": {
+    "question": "Experienced analysts usually draw a DFD perfectly the first time.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Creating DFDs is an iterative process."
+  },
+  "05_10": {
+    "question": "Models which provide information that is needed to ultimately build the system.",
+    "choices": {
+      "A": { "choice": "Physical models", "correct": true },
+      "B": { "choice": "Logical process models" },
+      "C": { "choice": "Design models" },
+      "D": { "choice": "Physical process models" }
+    },
+    "multiSelect": true
+  },
+  "05_11": {
+    "question": "These represent complex policy decisions as rules that link various conditions with actions.",
+    "choices": {
+      "A": { "choice": "Decision tables", "correct": true },
+      "B": { "choice": "If-then-else diagrams" },
+      "C": { "choice": "Branching tables" },
+      "D": { "choice": "Process diagrams" },
+      "E": { "choice": "Decision diagrams" }
+    }
+  },
+  "05_12": {
+    "question": "Data flows coming out of a data store indicate that information is retrieved from the data store.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_13": {
+    "question": "There are two fundamentally different types of problems that can occur in DFDs: syntax errors and English errors.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's syntax errors and semantic errors. \"English errors\" is not a thing."
+  },
+  "05_14": {
+    "question": "Data flows going into a data store indicate that there is a logical error.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "05_15": {
+    "question": "Semantics errors cause the fewest problems in system development.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "There are 2 types of error:\n- Syntax error: the program doesn't run\n- Semantic error:  the program runs but gives the wrong result\n\nFrom experience, you know the latter is harder to fix."
+  },
+  "05_16": {
+    "question": "Below the top-level DFD in the DFD hierarchy is the diagram called the what?",
+    "choices": {
+      "A": { "choice": "Level-1 DFD" },
+      "B": { "choice": "Main DFD" },
+      "C": { "choice": "Balancer" },
+      "D": { "choice": "Major DFD" },
+      "E": { "choice": "Level-0 DFD", "correct": true }
+    },
+    "explanation": "The top-level DFD is the context diagram, below it is level-0."
+  },
+  "05_17": {
+    "question": "A collection of data that is stored in some way (which is determined later when creating the physical model).",
+    "choices": {
+      "A": { "choice": "Database" },
+      "B": { "choice": "Data flow" },
+      "C": { "choice": "Data store", "correct": true },
+      "D": { "choice": "Data file" }
+    },
+    "multiSelect": true
+  },
+  "05_18": {
+    "question": "Synchronizing means ensuring that all information presented in a DFD at one level is accurately represented in the next-level",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's called balancing. \"Synchronizing\" is not a thing."
+  },
+  "05_19": {
+    "question": "This type of English uses short sentences to describe the work that a process performs.",
+    "choices": {
+      "A": { "choice": "Simplified" },
+      "B": { "choice": "Process" },
+      "C": { "choice": "Minimal" },
+      "D": { "choice": "If-then-else" },
+      "E": { "choice": "Structured", "correct": true }
+    }
+  },
+  "05_20": {
+    "question": "The next level under level 1 would be labeled as level 2.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_21": {
+    "question": "It is important to ensure that the level 0 and level 1 DFDs are balanced.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_22": {
+    "question": "Use cases are the same as process diagrams.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "05_23": {
+    "question": "The context diagram shows the entire system in context with its environment.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_24": {
+    "question": "In general, syntax errors are easier to find and fix than are semantics errors.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_25": {
+    "question": "We use data flow diagrams (DFDs) to describe the to-be system's interactions with its environment, processes, flows of data, and data stores.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_26": {
+    "question": "The top-level DFD in every business process model, whether a manual system or a computerized system, is the what?",
+    "choices": {
+      "A": { "choice": "Driver" },
+      "B": { "choice": "Context diagram", "correct": true },
+      "C": { "choice": "Level-0 DFD" },
+      "D": { "choice": "Main DFD" },
+      "E": { "choice": "Major DFD" }
+    }
+  },
+  "05_27": {
+    "question": "Iteration is the cornerstone of good DFD design.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_28": {
+    "question": "Most business processes can be explained in one DFD.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Most processes have one top-level DFD, but then it's broken down to multiple lower-level DFDs, each explains a subprocess."
+  },
+  "05_29": {
+    "question": "The context diagram defines how the business process or computer system interacts with its Environment.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_30": {
+    "question": "Process models rarely have level 1 diagrams.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "05_31": {
+    "question": "The processes in the level 1 diagram are the _____ of the _____ process in the level 0 diagram.",
+    "choices": {
+      "A": { "choice": "Leaders, Followers" },
+      "B": { "choice": "Balancers, Main" },
+      "C": { "choice": "Children, Parent", "correct": true },
+      "D": { "choice": "Followers, Leaders" },
+      "E": { "choice": "Parent, Children" }
+    }
+  },
+  "05_32": {
+    "question": "There are no formal rules covering the layout of processes, data flows, data stores, and external entities within a DFD.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_33": {
+    "question": "Every external entity has a name and a description.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_34": {
+    "question": "Process descriptions provide additional information that the DFD does not provide.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_35": {
+    "question": "The set of children and the parent are identical; they are simply different ways of looking at the same thing.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "05_36": {
+    "question": "Models that describe processes, without suggesting how they are conducted.",
+    "choices": {
+      "A": { "choice": "Logical process models", "correct": true },
+      "B": { "choice": "Physical process models" },
+      "C": { "choice": "Design models" },
+      "D": { "choice": "Physical models" }
+    },
+    "multiSelect": true
+  },
+  "05_37": {
+    "question": "Project teams usually draw process models by hand.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "05_38": {
+    "question": "A DFD is a type of flowchart that shows a sequence of steps to complete a process.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "F-24"
+  },
+  "05_39": {
+    "question": "Are the two diagrams balanced?",
+    "choices": {
+      "A": { "choice": "Yes", "correct": true },
+      "B": { "choice": "No" }
+    },
+    "hasImage": true,
+    "bank": "F-24"
+  },
+  "05_40": {
+    "question": "Which of the following elements appear on a context diagram?",
+    "choices": {
+      "A": { "choice": "Process", "correct": true },
+      "B": { "choice": "Data Flow", "correct": true },
+      "C": { "choice": "Data Store" },
+      "D": { "choice": "External Entities", "correct": true }
+    },
+    "multiSelect": true,
+    "bank": "F-24"
+  },
+  "05_41": {
+    "question": "How many Level 1 DFDs would you create for the process of buying glasses?",
+    "choices": {
+      "A": { "choice": "3", "correct": true },
+      "B": { "choice": "4" },
+      "C": { "choice": "5" },
+      "D": { "choice": "6" }
+    },
+    "hasImage": true,
+    "bank": "F-24"
+  },
+  "05_42": {
+    "question": "How many syntax errors does this DFD have?",
+    "choices": {
+      "A": { "choice": "1" },
+      "B": { "choice": "3" },
+      "C": { "choice": "5", "correct": true },
+      "D": { "choice": "7" }
+    },
+    "hasImage": true,
+    "bank": "F-24"
+  },
+  "05_43": {
+    "question": "A junior systems analyst has created a context diagram for a university registration system but made some errors.<p>Which issues would make the context diagram incorrect?</p>",
+    "choices": {
+      "A": { "choice": "It includes only one process representing the system as a whole.", "correct": false },
+      "B": { "choice": "It shows data flows between external entities and the system.", "correct": false },
+      "C": { "choice": "It includes a data store, representing student records.", "correct": true }
+    },
+    "multiSelect": true,
+    "bank": "W-25"
+  },
+  "05_44": {
+    "question": "In a level 0 DFD, a data flow should never connect two external entities without passing through a process.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "05_45": {
+    "question": "A company is developing an order processing system.<p>The level 0 DFD includes a process \"Handle Order\" that is too complex. The analyst wants to break it down further.</p><p>What is the best approach?</p>",
+    "choices": {
+      "A": { "choice": "Add more external entities to level 0 to clarify order handling.", "correct": false },
+      "B": { "choice": "Create a level 1 DFD, decomposing \"Handle Order\" into smaller processes.", "correct": true },
+      "C": { "choice": "Remove \"Handle Order\" from level 0 and replace it with multiple separate processes.", "correct": false },
+      "D": { "choice": "Change the context diagram to show more system details.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "05_46": {
+    "question": "A level 0 DFD must always include the same external entities and data flows as the context diagram to be correctly balanced.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "05_47": {
+    "question": "A banking system includes a data store for customer transactions. The analyst incorrectly models it as an external entity.<p>Why is this incorrect?</p>",
+    "choices": {
+      "A": { "choice": "Data stores represent persistent system data, while external entities are outside the system.", "correct": true },
+      "B": { "choice": "External entities only interact with other external entities, not data stores.", "correct": false },
+      "C": { "choice": "A system should never include both external entities and data stores in the same DFD.", "correct": false },
+      "D": { "choice": "Data stores should only be included in level 2 DFDs or lower.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "05_48": {
+    "question": "A DFD process must have at least one input and one output to be correctly modeled.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "05_49": {
+    "question": "Which statement best describes a key difference between a DFD and a flowchart?",
+    "choices": {
+      "A": { "choice": "A DFD focuses on data movement, while a flowchart focuses on step-by-step task execution.", "correct": true },
+      "B": { "choice": "A flowchart is used for business process modeling, while a DFD is only used in programming.", "correct": false },
+      "C": { "choice": "Flowcharts always include external entities, while DFDs never do.", "correct": false },
+      "D": { "choice": "DFDs use standardized symbols, while flowcharts do not.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "05_50": {
+    "question": "What is wrong with this DFD for a student enrollment system?",
+    "choices": {
+      "A": { "choice": "The process \"Register for Course\" should be removed.", "correct": false },
+      "B": { "choice": "There should be no direct data flow between Student and Course Database.", "correct": true },
+      "C": { "choice": "\"Student\" should be a process, not an external entity.", "correct": false },
+      "D": { "choice": "The Course Database should be connected to another data store.", "correct": false }
+    },
+    "hasImage": { "transparent": true },
+    "bank": "W-25"
+  },
+  "05_51": {
+    "question": "A company's inventory system has a level 1 DFD with too many processes and data flows, making it hard to interpret.<p>What should the analyst do?</p>",
+    "choices": {
+      "A": { "choice": "Reduce the number of processes by combining multiple activities into one.", "correct": false },
+      "B": { "choice": "Decompose the level 1 DFD into separate level 2 DFDs for major processes.", "correct": true },
+      "C": { "choice": "Remove data stores to simplify the diagram.", "correct": false },
+      "D": { "choice": "Convert the DFD into a flowchart instead.", "correct": false }
+    },
+    "bank": "W-25"
+  }
+}

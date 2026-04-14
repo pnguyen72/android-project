@@ -1,0 +1,645 @@
+{
+  "04_01": {
+    "question": "Use cases can vary from one organization to another in terms of the degree of formality employed.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_02": {
+    "question": "It is common practice to create smaller, more focused use cases breaking the whole process down into parts.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_03": {
+    "question": "Use cases will have inputs and outputs.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_04": {
+    "question": "The actor in a use case is generally:",
+    "choices": {
+      "A": { "choice": "The Champion" },
+      "B": { "choice": "The Systems Analyst" },
+      "C": { "choice": "The Project Sponsor" },
+      "D": { "choice": "An external user of the system", "correct": true },
+      "E": { "choice": "The Project manager" }
+    }
+  },
+  "04_05": {
+    "question": "Use cases are especially valuable for business system applications and websites.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_06": {
+    "question": "Which is probably NOT true about building use cases?",
+    "choices": {
+      "A": { "choice": "External or internal triggers are analyzed" },
+      "B": { "choice": "Users are involved" },
+      "C": { "choice": "Major processes are analyzed" },
+      "D": { "choice": "Analysts are involved" },
+      "E": { "choice": "Major costs are analyzed", "correct": true }
+    }
+  },
+  "04_07": {
+    "question": "Use cases are especially valuable for batch processes, computationally intensive applications, and data warehousing.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "04_08": {
+    "question": "Omar is an analyst building a use case. Which of the following project roles might be the most important in terms of getting information about building the use case?",
+    "choices": {
+      "A": { "choice": "Other analysts" },
+      "B": { "choice": "Programmers" },
+      "C": { "choice": "Project Sponsor" },
+      "D": { "choice": "Users", "correct": true },
+      "E": { "choice": "Equipment vendors" }
+    }
+  },
+  "04_09": {
+    "question": "Liang has identified the payroll authorization office as the actor in a use case. This would be incorrect as primary actors need to be singular like a customer or a patient or a student.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Actors can also be the departments of a company"
+  },
+  "04_10": {
+    "question": "Role-playing the use case with actual users is a good way to do what?",
+    "choices": {
+      "A": { "choice": "Identify elements within steps" },
+      "B": { "choice": "Identify the use case" },
+      "C": { "choice": "Identify the major steps within each use case" },
+      "D": { "choice": "Confirm the use case", "correct": true },
+      "E": { "choice": "Identify the primary actor" }
+    }
+  },
+  "04_11": {
+    "question": "The most common ways to elicit information for use cases is with questionnaires of the affected users.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "The most common elicitation technique is interview."
+  },
+  "04_12": {
+    "question": "Use cases are a type of 'data-driven modeling'.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's event-driven modeling."
+  },
+  "04_13": {
+    "question": "What is probably NOT a part of a use case?",
+    "choices": {
+      "A": { "choice": "Name" },
+      "B": { "choice": "Number" },
+      "C": { "choice": "Statement of business value", "correct": true },
+      "D": { "choice": "Major inputs" },
+      "E": { "choice": "Trigger" }
+    }
+  },
+  "04_14": {
+    "question": "A temporal trigger might be related to time, such as 30 days have passed and a late fee needs to be assessed.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_15": {
+    "question": "Use cases give more detail about requirements.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_16": {
+    "question": "Use cases sometimes are called 'business scenarios'.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_17": {
+    "question": "Use cases normally contain ten to twelve major steps.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_18": {
+    "question": "Ralph wants to illustrate how a system interacts with the environment. The best solution for him would be to use a what?",
+    "choices": {
+      "A": { "choice": "Use case", "correct": true },
+      "B": { "choice": "Requirements flow chart" },
+      "C": { "choice": "Storyboard" },
+      "D": { "choice": "HIPO chart (hierarchy, input, process, output)" },
+      "E": { "choice": "Gantt chart" }
+    }
+  },
+  "04_19": {
+    "question": "Use cases are always internal and rarely shared or discussed with business users.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "You have to talk to external users to find use cases. And after creating a use case, you have to talk to them again to confirm it."
+  },
+  "04_20": {
+    "question": "Destination would be described on a use case in which of the following areas?",
+    "choices": {
+      "A": { "choice": "Importance level" },
+      "B": { "choice": "Major inputs" },
+      "C": { "choice": "Destination", "correct": true },
+      "D": { "choice": "Trigger" },
+      "E": { "choice": "Primary actor" }
+    }
+  },
+  "04_21": {
+    "question": "Dr. O'Brien's dental office calls a patient three days before an appointment. This could be an example of a temporal trigger.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_22": {
+    "question": "Tina is a systems analyst and is describing how a system should react to an event. She is creating a use case.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_23": {
+    "question": "Each use case has a name and a number.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_24": {
+    "question": "Austin is a systems analyst. Which of the following people might be the most valuable to him in developing a use case for an accounts payable system upgrade?",
+    "choices": {
+      "A": { "choice": "Beth, a software vendor for Peachtree Accounting Software" },
+      "B": { "choice": "Casey, a fellow analyst who is more experienced in making use cases" },
+      "C": { "choice": "Amy, a team manager in the accounts payable department", "correct": true },
+      "D": { "choice": "Bill, a Java programmer in the applications development area." },
+      "E": { "choice": "Lisa, the project manager for the project" }
+    }
+  },
+  "04_25": {
+    "question": "Marta has asked the users of a system to picture themselves performing the processes and to write down those processes in a sequential order. She should get a good idea of what?",
+    "choices": {
+      "A": { "choice": "The use case" },
+      "B": { "choice": "The temporal triggers" },
+      "C": { "choice": "The external actors" },
+      "D": { "choice": "The elements within steps" },
+      "E": { "choice": "The major steps for each use case", "correct": true }
+    }
+  },
+  "04_26": {
+    "question": "Use cases are diagrams with three components: selection, process, iteration.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "04_27": {
+    "question": "A trigger is based on cost/benefit analysis, like an employee labor report, a sale of an item, or the purchase of new hardware.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "04_28": {
+    "question": "The event that causes the use case to begin is referred to as the name.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's the trigger."
+  },
+  "04_29": {
+    "question": "The 'actor' is the external user that triggers the event to which the system responds.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_30": {
+    "question": "Which of the following is probably NOT a step for writing a use case?",
+    "choices": {
+      "A": { "choice": "Identify the use case" },
+      "B": { "choice": "Identify elements within steps" },
+      "C": { "choice": "Identify the major steps within each use case" },
+      "D": { "choice": "Identify the analyst", "correct": true },
+      "E": { "choice": "Confirm the use case" }
+    }
+  },
+  "04_31": {
+    "question": "External triggers might be something like a customer calling a doctor for an appointment or a student registering for a class.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_32": {
+    "question": "Each use case contains a fairly complete description of all the activities that occur in response to a trigger event.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_33": {
+    "question": "The actor of a use case refers to only a person that interacts with the system.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "The actor could be a department or another system process."
+  },
+  "04_34": {
+    "question": "Barton is an analyst developing a use case. Which of the following will probably NOT be on his use case?",
+    "choices": {
+      "A": { "choice": "Description of data flows", "correct": true },
+      "B": { "choice": "Use case name" },
+      "C": { "choice": "A use case number" },
+      "D": { "choice": "Source for the major inputs" },
+      "E": { "choice": "Type of trigger" }
+    },
+    "explanation": "There's no data flow in use cases; that's for Data Flow Diagrams."
+  },
+  "04_35": {
+    "question": "A 'temporal' trigger might be which of the following:",
+    "choices": {
+      "A": { "choice": "The date changes to the first day of the month", "correct": true },
+      "B": { "choice": "A new shipping of goods arrives and needs to be added to the inventory" },
+      "C": { "choice": "A patient calls to make an appointment with a doctor" },
+      "D": { "choice": "The accounting department needs information for a report" },
+      "E": { "choice": "The human resources department needs a tax withholding form to be filled out by a new employee" }
+    }
+  },
+  "04_36": {
+    "question": "The final step in building use cases is to use a CASE analysis tool to verify that the inputs and outputs are discrete items triggered by external events.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "The last step is to confirm it with the user."
+  },
+  "04_37": {
+    "question": "Which of the following is probably NOT a part of most use cases?",
+    "choices": {
+      "A": { "choice": "Actor" },
+      "B": { "choice": "Identification of the trigger" },
+      "C": { "choice": "Major inputs descriptions" },
+      "D": { "choice": "Major steps performed" },
+      "E": { "choice": "Secondary Actor", "correct": true }
+    }
+  },
+  "04_38": {
+    "question": "Use cases generally have up to 20 major steps spelled out in great detail.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Use cases normally contain 10 - 12 major steps."
+  },
+  "04_39": {
+    "question": "A use case is a formal way of representing how a business system interacts with its environment.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_40": {
+    "question": "Project managers, business analysts and systems analysts create all use cases without user input.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "04_41": {
+    "question": "Use cases can be identified by reviewing the functional requirements.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's the other way around. You build use cases first, which then tell you the functional requirements."
+  },
+  "04_42": {
+    "question": "Use cases are a type of 'event-driven modeling'.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_43": {
+    "question": "Each use case has a name, a number, importance level, brief description, primary actor, trigger, major inputs and outputs, and a list of major steps.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "The content and format of use cases vary by organization. Not all use cases have this format; this is just the format that they teach you. <b>(p. 114)</b>"
+  },
+  "04_44": {
+    "question": "Which is NOT true of use cases?",
+    "choices": {
+      "A": { "choice": "They illustrates the activities that are performed by the users of the system" },
+      "B": { "choice": "They illustrate what starts (or triggers) an event, all the people that are involved, and how the system provides value", "correct": true },
+      "C": { "choice": "They sometimes are called 'business scenarios' (although 'use case' is generally preferred)" },
+      "D": { "choice": "They can be thought of as an external or functional view of a business process" },
+      "E": { "choice": "They are formal ways of representing how a business system interacts with its environment" }
+    },
+    "explanation": "Use case does not illustrate how the system provides value."
+  },
+  "04_45": {
+    "question": "When developing the major inputs and major outputs for a use case, the analyst and users should consider which of the following?",
+    "choices": {
+      "A": { "choice": "What triggers these inputs and outputs" },
+      "B": { "choice": "Using activity elimination to see if these inputs and outputs are really needed" },
+      "C": { "choice": "Only the common inputs and outputs" },
+      "D": { "choice": "All possible inputs and outputs (even with rare occurrences)", "correct": true },
+      "E": { "choice": "Developing separate use cases for every possible input and every possible output" }
+    }
+  },
+  "04_46": {
+    "question": "Use cases are used to more fully delineate what?",
+    "choices": {
+      "A": { "choice": "System proposals" },
+      "B": { "choice": "Requirements definition", "correct": true },
+      "C": { "choice": "Data flows" },
+      "D": { "choice": "System boundaries" },
+      "E": { "choice": "Resources used in the system" }
+    }
+  },
+  "04_47": {
+    "question": "Use cases are always numbered sequentially from start to finish.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "04_48": {
+    "question": "Special cases (like customer cancels an appointment or returns an item) are what?",
+    "choices": {
+      "A": { "choice": "Not of importance at this stage" },
+      "B": { "choice": "Described on special 'exception' use cases" },
+      "C": { "choice": "Given use case ID's of \"SC\" (for special case) and a number" },
+      "D": { "choice": "Frequently overlooked by users", "correct": true },
+      "E": { "choice": "Written as exceptions at the bottom of the relevant use case" }
+    }
+  },
+  "04_49": {
+    "question": "Use cases can vary from one organization to another in terms of the content included.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_50": {
+    "question": "Each use case has the same name (like \"Customer Relationship Management System\") followed by an identifying letter (\"A\", \"B\", etc.).",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "04_51": {
+    "question": "The 'actor' is the internal action that occurs based on a SQL query (like: sort, select).",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "The actor is the entity that triggers a use case (e.g. students registering for class is a use case, student is the actor). It has nothing to do with SQL."
+  },
+  "04_52": {
+    "question": "Barb is an analyst developing a use case. Which of the following will probably NOT be on her use case?",
+    "choices": {
+      "A": { "choice": "Importance level" },
+      "B": { "choice": "Short Description" },
+      "C": { "choice": "Information for steps" },
+      "D": { "choice": "Destination for the major inputs", "correct": true },
+      "E": { "choice": "Type of trigger" }
+    }
+  },
+  "04_53": {
+    "question": "A use case depicts a set of activities performed to produce some output result.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_54": {
+    "question": "Triggers are referred to as external or internal.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's external or temporal. \"Internal trigger\" is not a thing."
+  },
+  "04_55": {
+    "question": "After working with Chris (who is a staff member in the registrar's office) on major steps in the registration process, Maureen (a systems analyst) will next do what?",
+    "choices": {
+      "A": { "choice": "Create use cases", "correct": true },
+      "B": { "choice": "Create narrative storyboards" },
+      "C": { "choice": "Create data-entity maps" },
+      "D": { "choice": "Create user interface screens" },
+      "E": { "choice": "Discuss these steps with Thomas, the project manager" }
+    }
+  },
+  "04_56": {
+    "question": "Use cases illustrate the activities that are performed by the users of the system.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "04_57": {
+    "question": "As a last step in building a use case for the study-abroad registration system, Brianna will do what?",
+    "choices": {
+      "A": { "choice": "Ask Drew in the students affairs office to confirm the use case" },
+      "B": { "choice": "Ask Patrick in the study abroad office to confirm the use case" },
+      "C": { "choice": "Ask Wendy in the registrar's office to confirm the use case", "correct": true },
+      "D": { "choice": "Ask Jonathan, a student who just completed a study-abroad experience, to confirm the use case" },
+      "E": { "choice": "Ask Taylor, another systems analyst to confirm the use case" }
+    }
+  },
+  "04_58": {
+    "question": "You might have to go back and adjust the steps in a use case, if what happens?",
+    "choices": {
+      "A": { "choice": "There are more than three major inputs to a step" },
+      "B": { "choice": "The importance level is 'high'" },
+      "C": { "choice": "The primary actor is an external customer" },
+      "D": { "choice": "The trigger is an external one" },
+      "E": { "choice": "The steps are of varying size", "correct": true }
+    }
+  },
+  "04_59": {
+    "question": "A use case helps do which of the following?",
+    "choices": {
+      "A": { "choice": "Understand system activities and requirements", "correct": true },
+      "B": { "choice": "Clarify ongoing costs for a system" },
+      "C": { "choice": "Identify risks with the project" },
+      "D": { "choice": "Refine project management milestones" },
+      "E": { "choice": "Define interview questions" }
+    }
+  },
+  "04_60": {
+    "question": "Some organizations may choose to include additional sections on their use case forms, these may include which of the following?",
+    "multiSelect": true,
+    "choices": {
+      "A": { "choice": "Frequency of use", "correct": true },
+      "B": { "choice": "Notes and issues", "correct": true },
+      "C": { "choice": "Alternative paths", "correct": true },
+      "D": { "choice": "Business rules", "correct": true }
+    },
+    "bank": "F-24"
+  },
+  "04_61": {
+    "question": "Choose all that applies about use cases:",
+    "choices": {
+      "A": { "choice": "Use cases are most useful in clarifying non-functional requirements." },
+      "B": { "choice": "Use cases give us an internal view of the to-be system." },
+      "C": { "choice": "Use cases are developed by the users of the system." },
+      "D": { "choice": "Use cases help us express the user requirements.", "correct": true }
+    },
+    "multiSelect": true,
+    "bank": "F-24"
+  },
+  "04_62": {
+    "question": "It is the primary actor of a use case that initiates the event to which the system responds.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    },
+    "bank": "F-24"
+  },
+  "04_63": {
+    "question": "\"Time to pay a bill\" is a _____",
+    "choices": {
+      "A": { "choice": "Temporal trigger", "correct": true },
+      "B": { "choice": "Internal trigger" },
+      "C": { "choice": "External trigger" }
+    },
+    "bank": "F-24"
+  },
+  "04_64": {
+    "question": "\"Customer has placed an order\" is a _____",
+    "choices": {
+      "A": { "choice": "Temporal trigger" },
+      "B": { "choice": "Internal trigger" },
+      "C": { "choice": "External trigger", "correct": true }
+    },
+    "bank": "F-24"
+  },
+  "04_65": {
+    "question": "\"Customer payment is received\" is a _____",
+    "choices": {
+      "A": { "choice": "Temporal trigger" },
+      "B": { "choice": "Internal trigger" },
+      "C": { "choice": "External trigger", "correct": true }
+    },
+    "bank": "F-24"
+  },
+  "04_66": {
+    "question": "\"Library book is due\" is a _____",
+    "choices": {
+      "A": { "choice": "Temporal trigger", "correct": true },
+      "B": { "choice": "Internal trigger" },
+      "C": { "choice": "External trigger" }
+    },
+    "bank": "F-24"
+  },
+  "04_67": {
+    "question": "A use case for placing an online order includes the following steps:<ol><li>User selects items and adds them to the cart.</li><li>User provides payment details and confirms the order.</li><li>System processes the payment and generates a confirmation message.</li></ol>Which of the following could be considered an alternative path for the \"Place Online Order\" use case?",
+    "choices": {
+      "A": { "choice": "The user enters an incorrect shipping address and is prompted to fix it", "correct": true },
+      "B": { "choice": "The user successfully places an order and receives a confirmation email", "correct": false },
+      "C": { "choice": "The user decides to log in before selecting items", "correct": false },
+      "D": { "choice": "The system restocks an item that was previously unavailable", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "04_68": {
+    "question": "In a library management system, the \"Check Out Book\" use case involves a Librarian scanning a book and recording the due date. The primary actor for this use case is the Library System.",
+    "choices": {
+      "A": { "choice": "True", "correct": false },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "W-25"
+  },
+  "04_69": {
+    "question": "A parking management system needs a use case for automatically charging customers.<p>Which is the best trigger for this use case?</p>",
+    "choices": {
+      "A": { "choice": "A customer swiping a payment card at the exit.", "correct": false },
+      "B": { "choice": "A system process that automatically deducts fees at midnight.", "correct": true },
+      "C": { "choice": "A parking attendant manually processing a payment.", "correct": false },
+      "D": { "choice": "A customer receiving an invoice via email.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "04_70": {
+    "question": "A well-written use case description should include technical details about how the system processes data.",
+    "choices": {
+      "A": { "choice": "True", "correct": false },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "W-25"
+  },
+  "04_71": {
+    "question": "A customer is booking a flight online.<p>The normal flow of the \"Book Flight\" use case includes:</p><ol><li>Customer selects a flight.</li><li>Customer provides passenger details.</li><li>Customer makes a payment.</li><li>System generates a booking confirmation.</li></ol>Which scenario should be modeled as an alternative path?",
+    "choices": {
+      "A": { "choice": "Customer cancels the booking before completing payment.", "correct": true },
+      "B": { "choice": "Customer selects a first-class seat instead of economy.", "correct": false },
+      "C": { "choice": "Customer checks in for the flight before departure.", "correct": false },
+      "D": { "choice": "Customer books a hotel through the airline's partner website.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "04_72": {
+    "question": "Use cases help identify functional requirements, which in turn help in designing test cases to validate system functionality.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "04_73": {
+    "question": "A retail company is implementing a new customer loyalty system. The analyst writes the following use case:<p>Use Case Name: Apply Loyalty Points<br>Primary Actor: Customer<br>Steps:<ol><li>Customer uses loyalty points for a purchase.</li><li>System deducts points.</li><li>Customer gets a discount.</li></ol>What is wrong with this use case?</p>",
+    "choices": {
+      "A": { "choice": "It does not define a trigger for when this process starts.", "correct": true },
+      "B": { "choice": "It lacks a clear precondition, such as verifying that the customer has enough points.", "correct": true },
+      "C": { "choice": "It does not account for alternative paths, such as insufficient points.", "correct": true }
+    },
+    "multiSelect": true,
+    "bank": "W-25"
+  },
+  "04_74": {
+    "question": "A banking system includes the use case \"Transfer Funds Between Accounts\". The bank notices that many customers initiate transfers but do not complete them.<p>Which process improvement should be considered first?</p>",
+    "choices": {
+      "A": { "choice": "Require users to confirm their transfer twice to ensure security.", "correct": false },
+      "B": { "choice": "Allow users to save incomplete transfers and finish them later.", "correct": true },
+      "C": { "choice": "Reduce the number of input fields required for a transfer.", "correct": false },
+      "D": { "choice": "Automate fund transfers for frequent customers.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "04_75": {
+    "question": "A systems analyst has gathered requirements for a new supply chain management system.<p>Which of the following is the best way to ensure that these requirements accurately reflect business needs?</p>",
+    "choices": {
+      "A": { "choice": "Immediately start development, assuming requirements are correct.", "correct": false },
+      "B": { "choice": "Have users role-play the use cases to confirm completeness.", "correct": true },
+      "C": { "choice": "Rely solely on senior management's approval, as they understand business strategy.", "correct": false },
+      "D": { "choice": "Ignore user feedback, since developers will refine the system as they code.", "correct": false }
+    },
+    "bank": "W-25"
+  }
+}

@@ -1,0 +1,30 @@
+{
+	"names": [
+		"Module 1",
+		"Module 2",
+		"Module 3",
+		"Module 4",
+		"Module 5",
+		"Module 6",
+		"Module 7",
+		"Module 8",
+		"Module 9",
+		"Module 10",
+		"Module 11",
+		"Module 12"
+	],
+	"descriptions": [
+		"The software life cycle",
+		"Development methodologies",
+		"Requirements determination",
+		"Use cases",
+		"Data flow diagrams",
+		"Entity relationship diagrams",
+		"Database normalization",
+		"Design strategy",
+		"Architecture design",
+		"User interface design",
+		"Program design",
+		"Data storage design"
+	]
+}

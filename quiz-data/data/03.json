@@ -1,0 +1,718 @@
+{
+  "03_01": {
+    "question": "Yuri wants to interview both managers and staff in the accounting department for the updated credit analysis project. This is an appropriate group for first round interviews.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_02": {
+    "question": "Typically, interviews do not include the following type questions:",
+    "choices": {
+      "A": { "choice": "Close ended" },
+      "B": { "choice": "Probing" },
+      "C": { "choice": "Open Ended" },
+      "D": { "choice": "Observation", "correct": true }
+    },
+    "explanation": "You do observe the interviewee during the intervew, but \"observation\" is not a type of question."
+  },
+  "03_03": {
+    "question": "Paul is interviewing Ming. He first explains why he is there and what he wants to accomplish in the interview. This would be done in which step of the interview process?",
+    "choices": {
+      "A": { "choice": "Conducting the interview", "correct": true },
+      "B": { "choice": "Preparing for the interview" },
+      "C": { "choice": "Selecting interviewees" },
+      "D": { "choice": "Post-interview follow-up" },
+      "E": { "choice": "Designing interview questions" }
+    }
+  },
+  "03_04": {
+    "question": "Practical tips states that interpersonal skills are important, they include which of the following?",
+    "choices": {
+      "A": { "choice": "Being honest", "correct": true },
+      "B": { "choice": "Be happy", "correct": true },
+      "C": { "choice": "Ability to summarize key points", "correct": true },
+      "D": { "choice": "Paying attention", "correct": true }
+    },
+    "multiSelect": true
+  },
+  "03_05": {
+    "question": "To get to more depth in understanding the as-is system, document analysis and observation generally are more beneficial as compared to interviews and JAD sessions.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "03_06": {
+    "question": "Online questionnaires are growing in use, but generally online questionnaires have a lower completion rate.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_07": {
+    "question": "When an analyst is seeking more information from a response to questions they would probably use which type of question?",
+    "choices": {
+      "A": { "choice": "Open Ended questions" },
+      "B": { "choice": "Close ended questions" },
+      "C": { "choice": "Probing questions", "correct": true }
+    },
+    "multiSelect": true
+  },
+  "03_08": {
+    "question": "A JAD facilitator recognizes that some people know more about the system and proposed system and will dominate the discussion, and knows that is a positive thing.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "03_09": {
+    "question": "One of the first activities of an analyst is to determine the business requirements for the new system.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_10": {
+    "question": "A JAD facilitator can participate in the discussion to settle a disagreement.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Question is confusing because:\n- The facilitator must never insert their own opinion.\n- However, if possible (without breaking neutrality), they should help the group resolve issues.\n\nBut the facilitator never actively PARTICIPATES so answer is false."
+  },
+  "03_11": {
+    "question": "When eliciting requirements from processing clerks and lower level managers about 'how' a system works, the best approach might be: _____.",
+    "choices": {
+      "A": { "choice": "Document analysis" },
+      "B": { "choice": "Root cause analysis" },
+      "C": { "choice": "Closed-ended interview questions", "correct": true },
+      "D": { "choice": "JAD session" },
+      "E": { "choice": "Probing interview questions" }
+    },
+    "explanation": "Generally, you ask the higher-ups open-ended questions to get a broad vision of the system, and you ask low-level employees close-ended questions to get the nitty-gritty of how it works.\n\nIt's not Root Cause Analysis because that's an analysis strategy, not an elicitation technique, which are completely difference things. See [The Bible](https://docs.google.com/document/d/1MOVpEVdHEbigwvpJk2h_6VJ49L0uOAlseSyCwteGMNc/edit?tab=t.0#heading=h.rv69de6tkg04\") for an explanation."
+  },
+  "03_12": {
+    "question": "Rafael, Fraud Unit Manager, has just received an interview report from Stefano, a systems analyst. Rafael was interviewed by Stefano, and was asked to make corrections and clarifications to the interview report. In what interview phase would this occur?",
+    "choices": {
+      "A": { "choice": "Designing interview questions" },
+      "B": { "choice": "Selecting interviewees" },
+      "C": { "choice": "Conducting the interview" },
+      "D": { "choice": "Preparing for the interview" },
+      "E": { "choice": "Post-interview follow-up", "correct": true }
+    }
+  },
+  "03_13": {
+    "question": "Generally beginning analysts should avoid unstructured interviews and likewise should avoid \"winging it\".",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_14": {
+    "question": "In interviews, Ross has learned that the new order entry system must be available in at least three formats (mobile, web browser, and local area network based); that it must function in either English or Spanish; and that the system must return order forms and data in less than 2 seconds. He recognizes these as nonfunctional requirements.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_15": {
+    "question": "Interpersonal skills are those that enable a person to develop a rapport and are important for interviewing.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_16": {
+    "question": "An example of a nonfunctional requirement is ____________",
+    "choices": {
+      "A": { "choice": "System can be used in any of 100 offices worldwide", "correct": true },
+      "B": { "choice": "SQL queries from customer table and order table are available" },
+      "C": { "choice": "Customer zipcode is formatted as character data" },
+      "D": { "choice": "Supplier table is available" },
+      "E": { "choice": "The system must contain customer order history for three years" }
+    },
+    "explanation": "Availability isn't a system process or informational in nature, so I figured this answer was the best answer for a non-functional requirement"
+  },
+  "03_17": {
+    "question": "In preparing for an interview, TJ does research as to areas in which the interviewee has knowledge so that he does not ask questions that an interviewee cannot answer.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_18": {
+    "question": "In the interview report, what will probably NOT be included?",
+    "choices": {
+      "A": { "choice": "Interview's name; interviewee's name" },
+      "B": { "choice": "Summary of what the interviewee said" },
+      "C": { "choice": "Details from crucial areas of the interview relating to the project at hand" },
+      "D": { "choice": "The actual questions that were asked as a permanent record", "correct": true },
+      "E": { "choice": "Any materials, documents, etc. that the interviewee gave you relevant to the project at hand" }
+    },
+    "explanation": "See figure 3-8, p. 87 for a sample interview report."
+  },
+  "03_19": {
+    "question": "A JAD facilitator keeps track of all discussions by entering information into the computer.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Not all discussions, only relevant ones. And it doesn't have to be a computer but could be a whiteboard."
+  },
+  "03_20": {
+    "question": "Which is generally NOT true of non-functional requirements?",
+    "choices": {
+      "A": { "choice": "Multi-lingual interfaces many be needed" },
+      "B": { "choice": "Systems may need to adapt from global solutions to local realities" },
+      "C": { "choice": "Color interpretations on screens and forms may be different in different geographical places" },
+      "D": { "choice": "Cultural differences can be considered" },
+      "E": { "choice": "Systems may need to have actual expenses from global operations", "correct": true }
+    }
+  },
+  "03_21": {
+    "question": "The SDLC moves from the current system (often called the \"past system\") to the new system (often called the \"future system\").",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "I don't think the textbook ever says this about the SDLC. But it sounds like how the textbook describes the Analysis phase **(p. 72)**:\n\nThe basic process of *analysis* involves three steps:\n-  Understand the existing situation (the **as-­is system**).\n- Identify improvements.\n- Define requirements for the new system (the **to-­be system**).\n\nI think the question tries to make you mix up between the SDLC and the Analysis phase."
+  },
+  "03_22": {
+    "question": "The authors suggest that an analyst is 'very much like a ____________' and business users are like elusive suspects.",
+    "choices": {
+      "A": { "choice": "Detective", "correct": true },
+      "B": { "choice": "Forensic scientist" },
+      "C": { "choice": "Politician" },
+      "D": { "choice": "Police professional" },
+      "E": { "choice": "Air traffic controller" }
+    }
+  },
+  "03_23": {
+    "question": "Generally 'system requirements' are developed in the analysis phase and evolve to more technical 'business requirements' in the design phase.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's the other way around."
+  },
+  "03_24": {
+    "question": "Michael, a systems analyst, is preparing a closed wiki site for Northstate Bank. He has written permission from eight other companies to view their internal wiki sites, and also has approval from his manager and the project team to use these other sites for ideas and structure. This would be a form of:",
+    "choices": {
+      "A": { "choice": "Business Process Automation" },
+      "B": { "choice": "Technology Analysis" },
+      "C": { "choice": "Business Process Improvement" },
+      "D": { "choice": "Formal Benchmarking" },
+      "E": { "choice": "Informal Benchmarking", "correct": true }
+    }
+  },
+  "03_25": {
+    "question": "The most important purpose of the requirements definition is to define the scope of the system.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_26": {
+    "question": "The line between analysis and design is sometimes very blurry. One reason is that _____:",
+    "choices": {
+      "A": { "choice": "scope creep has occurred" },
+      "B": { "choice": "the deliverables are really the first step in the design of the new system", "correct": true },
+      "C": { "choice": "object-oriented methods are generally fuzzier as compared to waterfall methods" },
+      "D": { "choice": "there is inadequate funding for the analysis phase to do a complete analysis" },
+      "E": { "choice": "analysts are generally rushed to complete the system proposal" }
+    }
+  },
+  "03_27": {
+    "question": "Which is NOT a requirements analysis strategy?",
+    "choices": {
+      "A": { "choice": "Developing requirements for the to-be system" },
+      "B": { "choice": "Understanding of screen design, layout and navigation", "correct": true },
+      "C": { "choice": "Understanding of the as-is system" },
+      "D": { "choice": "Identifying improvements" },
+      "E": { "choice": "Root cause analysis" }
+    }
+  },
+  "03_28": {
+    "question": "A technique where a set of written questions are distributed to people (frequently to a large number of people) is: _____.",
+    "choices": {
+      "A": { "choice": "Observation" },
+      "B": { "choice": "Questionnaires", "correct": true },
+      "C": { "choice": "Document Analysis" },
+      "D": { "choice": "Joint Application Development (JAD) sessions" },
+      "E": { "choice": "Interviews" }
+    }
+  },
+  "03_29": {
+    "question": "Cindi Flores distributed 'white-papers' on RFID, ERP, GPS and SOA to a user-management group. She then asked them to 'think outside the box' on where these technologies could be used in the company. This would be an example of \"technology analysis.\"",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_30": {
+    "question": "What information-eliciting strategy enables the analyst to see the reality of the situation rather than listen to others describe it?",
+    "choices": {
+      "A": { "choice": "Questionnaires" },
+      "B": { "choice": "Document analysis" },
+      "C": { "choice": "Interviewing" },
+      "D": { "choice": "Joint application design (JAD) sessions" },
+      "E": { "choice": "Observation", "correct": true }
+    }
+  },
+  "03_31": {
+    "question": "Which is NOT a good practice in conducting interviews?",
+    "choices": {
+      "A": { "choice": "Watch interviewees' facial expressions, how they sit and their body language; do they cross their arms; do they lean forward?" },
+      "B": { "choice": "Pay attention to what the interviewee is saying" },
+      "C": { "choice": "Explain thoroughly – it is estimated that in a strong interview session, the interviewer (you) should talk and explain about 60% of the time; and the interviewee should answer about 40% of the time", "correct": true },
+      "D": { "choice": "Be happy – happy people radiate confidence" },
+      "E": { "choice": "If the interviewee ask you a question, answer it truthfully – and if you don't know an answer, say so" }
+    }
+  },
+  "03_32": {
+    "question": "One of the major differences between a JAD session and an interview is what?",
+    "choices": {
+      "A": { "choice": "Figuring out what is to be done" },
+      "B": { "choice": "Selecting participants" },
+      "C": { "choice": "All JAD sessions are structured and must be carefully planned", "correct": true },
+      "D": { "choice": "Preparing for the session" },
+      "E": { "choice": "Writing up results and a report" }
+    }
+  },
+  "03_33": {
+    "question": "An example of a functional requirement is _________",
+    "choices": {
+      "A": { "choice": "Access to the customer order system", "correct": true },
+      "B": { "choice": "System should be available in English and Spanish" },
+      "C": { "choice": "Output can be displayed in Internet Explorer, in Firefox, or in Google Chrome browsers" },
+      "D": { "choice": "System is automatically updated every 5 seconds" },
+      "E": { "choice": "System can be accessed through a Blackberry device" }
+    },
+    "explanation": "Functional = what the system must be able to do (i.e. features)\n\nNon-functional = the implications of how those features are implemented (e.g. speed, compatibility)\n\nFor example, you can implement the same features in either Java or JavaScript, but\n- Java is faster --> speed is a non-functional requirement\n- Java runs on the desktop, JS runs on the browser --> compatibility is a non-functional requirement"
+  },
+  "03_34": {
+    "question": "Management of requirements and system scope is one of the hardest parts of managing a project.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_35": {
+    "question": "In RAD or agile development methodology (especially with BPR), a significant amount of time and effort is spent in understanding the as-is system.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "03_36": {
+    "question": "Probably the first thing to do when conducting an interview is:",
+    "choices": {
+      "A": { "choice": "Ask a probing question" },
+      "B": { "choice": "Ask a close ended question" },
+      "C": { "choice": "Turn on your tape recorder" },
+      "D": { "choice": "Get started by asking the first question on your list" },
+      "E": { "choice": "Build rapport with the interviewee so he or she trusts you", "correct": true }
+    }
+  },
+  "03_37": {
+    "question": "One difference between the reports from interviews and from a JAD session is that:",
+    "choices": {
+      "A": { "choice": "The interview report will give a complete project management timeline; while the JAD session report will not" },
+      "B": { "choice": "JAD reports will include technology analysis while interviews will only include root cause analysis" },
+      "C": { "choice": "The JAD report will include results from questionnaires while the interview report will not" },
+      "D": { "choice": "It describes information from the interview or JAD session" },
+      "E": { "choice": "The interview report is generally written within 48 hours of the interview; while the JAD session report may take a week or two after the JAD session.", "correct": true }
+    }
+  },
+  "03_38": {
+    "question": "Which is NOT a purpose of the requirements definition?",
+    "choices": {
+      "A": { "choice": "A more precise list of requirements that can be used as inputs to the rest of analysis" },
+      "B": { "choice": "Create functional requirements" },
+      "C": { "choice": "To give a very high-level explanation of the business requirements" },
+      "D": { "choice": "Create non-functional requirements" },
+      "E": { "choice": "Create cost/benefit analysis", "correct": true }
+    }
+  },
+  "03_39": {
+    "question": "Most existing systems are well documented which leads to document analysis being very valuable.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Most systems are not well-documented. But document analysis is still valuable because you can review more than just technical documentation; for example, paper reports, memorandums, policy manuals, user training manuals, organization charts, and forms. **(p. 94)**"
+  },
+  "03_40": {
+    "question": "After creating the interview report you should:",
+    "choices": {
+      "A": { "choice": "Edit the report into a bulleted format for easier analysis" },
+      "B": { "choice": "Change the document into a unchangeable format (like a pdf file) so that it cannot be changed or edited" },
+      "C": { "choice": "Distribute the interview report to all others that are on the interview schedule so they will not have to go over the same materials" },
+      "D": { "choice": "Distribute the interview report to the interviewee's manager." },
+      "E": { "choice": "Send a copy to the interviewee with a request to read it and correct or clarify", "correct": true }
+    }
+  },
+  "03_41": {
+    "question": "When an analyst is looking for specific, precise information they would probably choose this type of question:",
+    "choices": {
+      "A": { "choice": "Open Ended" },
+      "B": { "choice": "Questionnaires" },
+      "C": { "choice": "Close ended", "correct": true },
+      "D": { "choice": "Probing" },
+      "E": { "choice": "Observation" }
+    }
+  },
+  "03_42": {
+    "question": "An interview report is prepared in which step of the interview process?",
+    "choices": {
+      "A": { "choice": "Preparing for the interview" },
+      "B": { "choice": "Post interview following-up", "correct": true },
+      "C": { "choice": "Selecting an interviewee" },
+      "D": { "choice": "Designing interview questions" },
+      "E": { "choice": "Conducting the interview" }
+    }
+  },
+  "03_43": {
+    "question": "Danielle has asked some closed-ended questions to start an interview; then some open-ended questions. Now, she wants to really wants to get a greater depth of information about the process. She would probably use _________ questions.",
+    "choices": {
+      "A": { "choice": "More open ended" },
+      "B": { "choice": "More closed ended" },
+      "C": { "choice": "Boxing structure" },
+      "D": { "choice": "Structured" },
+      "E": { "choice": "Probing", "correct": true }
+    }
+  },
+  "03_44": {
+    "question": "When eliciting requirements, the most commonly used technique is: __________",
+    "choices": {
+      "A": { "choice": "Joint Application Development (JAD) sessions" },
+      "B": { "choice": "Interviews", "correct": true },
+      "C": { "choice": "Questionnaires / surveys" },
+      "D": { "choice": "Document Analysis" },
+      "E": { "choice": "Observation" }
+    }
+  },
+  "03_45": {
+    "question": "Blaine is using a requirements eliciting technique that begins with non-threatening questions, avoids abbreviations, groups items into logically coherent sections, and might best be used with outside users. He probably is using what?",
+    "choices": {
+      "A": { "choice": "Observation" },
+      "B": { "choice": "Interview" },
+      "C": { "choice": "Document analysis" },
+      "D": { "choice": "JAD session" },
+      "E": { "choice": "Questionnaires", "correct": true }
+    },
+    "explanation": "The description also sounds kinda like an interview. But interviews are often conducted on internal users, it's questionnaires that's often used with outsiders."
+  },
+  "03_46": {
+    "question": "The most commonly used requirements elicitation technique is the interview.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_47": {
+    "question": "Marta wants to focus on 'why' a particular lockout situation occurs on a customer relationship management system, rather than just developing a work-around fix. She is doing activity elimination.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "She's doing root cause analysis.<br>Activity elimination is improving system efficiency by removing unnecessary processes."
+  },
+  "03_48": {
+    "question": "Gary has eight interviews to conduct over the next week. Once he has completed all interviews, he should then write up a summary report. Preparing interview reports prior to completing all interviews will generally be premature until Gary has talked to all interviewees.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "You write an interview report for each individual you interviewed, it's not a summary of all interviews. (See **figure 3-8, p. 87** for a sample report.) And it should be written within 48 hours."
+  },
+  "03_49": {
+    "question": "What does it mean for a process to be fragmented?",
+    "choices": {
+      "A": { "choice": "The major steps required to complete the process cost too much." },
+      "B": { "choice": "There are too many steps required to complete the process.", "correct": true },
+      "C": { "choice": "There are too many actors involved in completing the process.", "correct": true },
+      "D": { "choice": "The major steps in the process are completed in parallel." }
+    },
+    "multiSelect": true,
+    "bank": "F-24",
+    "explanation": "Wrong answers:\n- Cost has nothing to do with this.\n- A fragmented process *should* be parallelized. It's not already parallelized."
+  },
+  "03_50": {
+    "question": "In terms of reaching the most number of people in requirements elicitation, interviews are considered better than questionnaires.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Questionnaires reach more people."
+  },
+  "03_51": {
+    "question": "Jorge, Vice President of Operations, has requested that the updated supply chain system keep a record of all 'stock-outs' for six years. This is an example of a functional requirement.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_52": {
+    "question": "Myles is studying a system to lessen the number of complaints about the Help Desk. He has formally studied the service counter at Wal-Mart, Target and Kohl's department stores; as well as listened in to complaint phone calls to a hotel booking site. He is trying to see how other organizations work at lessening complaints and also how they handle complaints. This would be what type of analysis?",
+    "choices": {
+      "A": { "choice": "Design analysis" },
+      "B": { "choice": "Problem analysis" },
+      "C": { "choice": "Outcome analysis" },
+      "D": { "choice": "Complaint processing" },
+      "E": { "choice": "Informal benchmarking", "correct": true }
+    }
+  },
+  "03_53": {
+    "question": "The requirements-elicitation process is used for building financial support for the project and establishing common understanding of technologies and rapport between the project team building the system and the users of the system.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "03_54": {
+    "question": "When an analyst is seeking a more wide ranging response to questions they would probably use which type of question?",
+    "choices": {
+      "A": { "choice": "Open Ended", "correct": true },
+      "B": { "choice": "Observation" },
+      "C": { "choice": "Probing" },
+      "D": { "choice": "Close ended" }
+    }
+  },
+  "03_55": {
+    "question": "A JAD facilitator allows sidebar discussions and unstructured activities.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "03_56": {
+    "question": "Miski has modified an existing time reporting system for hourly employees to be more efficient as they can text message when they are leaving a job site. This would be an example of Business Process Automation.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_57": {
+    "question": "One person dominating the group discussion of a JAD session will normally lead to a positive outcome.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "While it's true that people with more experience should talk more, no one should dominate the discussion."
+  },
+  "03_58": {
+    "question": "Maria, a systems analyst, is tweaking the high-level explanation of the business requirements into a more precise list of requirements. This is called 'requirements determination'.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_59": {
+    "question": "Your company updated its processes for financial reporting when Sarbanes-Oxley became law. Additional changes in Sarbanes-Oxley reporting have been mandated to start in one year. To help you understand the as-is system, you should review the documentation, processes and procedures that were developed with the initial Sarbanes-Oxley project.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_60": {
+    "question": "Which of the following types of questions are close-ended?",
+    "choices": {
+      "A": { "choice": "Multiple Choice questions", "correct": true },
+      "B": { "choice": "Multi-Select questions", "correct": true },
+      "C": { "choice": "True or False questions", "correct": true },
+      "D": { "choice": "Written Response questions" }
+    },
+    "multiSelect": true,
+    "bank": "F-24",
+    "explanation": "Written-response questions are open-ended because you can write anything. Even if the question itself is just yes/no, you can still elaborate on it.\n\nThe other types are close-ended, because you cannot elaborate on your answer."
+  },
+  "03_61": {
+    "question": "The three types of interview questions are: multiple choice, fill in the blank and short answer.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Those sound more like a questionnaire. The 3 types of interview questions are: open-ended, close-ended, and probing."
+  },
+  "03_62": {
+    "question": "Marta wants to collect facts and opinions from a wide range of geographically dispersed people quickly and with the least expense. She would probably want to use what?",
+    "choices": {
+      "A": { "choice": "Document analysis" },
+      "B": { "choice": "Interview" },
+      "C": { "choice": "Observation" },
+      "D": { "choice": "Questionnaires", "correct": true },
+      "E": { "choice": "JAD session" }
+    }
+  },
+  "03_63": {
+    "question": "Which of the following will probably NOT be at a system walkthrough?",
+    "choices": {
+      "A": { "choice": "User representatives" },
+      "B": { "choice": "Analyst who prepared the system proposal" },
+      "C": { "choice": "Key decision makers" },
+      "D": { "choice": "Management representatives" },
+      "E": { "choice": "Computer Center director", "correct": true }
+    }
+  },
+  "03_64": {
+    "question": "A JAD facilitator sets the meeting agenda.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_65": {
+    "question": "Hamid has selected one middle manager from each department that will be affected by the updated system and one lower-level manager from each department, along with a few senior staff as well as the project sponsor for a JAD session. He is trying to do what?",
+    "choices": {
+      "A": { "choice": "Create a new hybrid department that will beta test the final system" },
+      "B": { "choice": "Balance the work load for departments so the regular day-to-day functions can still continue while the JAD team is off-site" },
+      "C": { "choice": "Have a broad mix of organizational levels in the JAD session", "correct": true },
+      "D": { "choice": "Prevent domination by only a few individuals in the JAD session" },
+      "E": { "choice": "Reduce the time necessary for the length of JAD session meetings" }
+    }
+  },
+  "03_66": {
+    "question": "Some people have suggested that the 'analysis' phase could be clearer if it was called the 'analysis and initial design' phase.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_67": {
+    "question": "A technique where the analyst watches how people perform their activities is _______",
+    "choices": {
+      "A": { "choice": "Document Analysis" },
+      "B": { "choice": "Questionnaires / surveys" },
+      "C": { "choice": "Observation", "correct": true },
+      "D": { "choice": "Interviews" },
+      "E": { "choice": "Joint Application Development (JAD) sessions" }
+    }
+  },
+  "03_68": {
+    "question": "The interview process has gone well. There are a few things that need clarification and what really happens when specific financial analysts use the system. Which of the following might be the best way to verify what does happen?",
+    "choices": {
+      "A": { "choice": "Document analysis of what the system was to do" },
+      "B": { "choice": "Additional interviews with top level managers in the finance area" },
+      "C": { "choice": "Observation of how the analysts do their work", "correct": true },
+      "D": { "choice": "A JAD session with end users, financial analysts and top managers" },
+      "E": { "choice": "Questionnaires / survey of end users of the system" }
+    }
+  },
+  "03_69": {
+    "question": "Unless ordered by the lead analyst for a project, you should not share your interview report with those that you interviewed. Doing so will almost always result in scope creep and changes in the requirements.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "You should share your interview report with the interviewee to ask for correction/clarification. Scope creep has nothing to do with this."
+  },
+  "03_70": {
+    "question": "Rebecca, a fairly new employee in the company and Matt, her boss (who has been with the company for 22 years) are in your JAD session. It would probably be expected that Rebecca would not share much in the session.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "03_71": {
+    "question": "According to the authors, in moving \"from here to there\", an analyst needs:",
+    "choices": {
+      "A": { "choice": "Strong critical thinking skills", "correct": true },
+      "B": { "choice": "Microsoft Project Management software skills" },
+      "C": { "choice": "An understanding of corporate politics" },
+      "D": { "choice": "Knowledge on how to stop scope creep" },
+      "E": { "choice": "Joint Application Development facilitating skills" }
+    }
+  },
+  "03_72": {
+    "question": "To create the requirements definition, the project team first should consider the kinds of functional and non-functional requirements that they will collect about the system.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    },
+    "bank": "F-24"
+  },
+  "03_73": {
+    "question": "It is always better to focus on the solution first, instead of focusing on the problem. We should not waste time trying to figure out the root causes of a given problem.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "F-24"
+  },
+  "03_74": {
+    "question": "It's not a bad idea to explore and study how other companies/organizations have built a system to address a particular business need.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    },
+    "bank": "F-24"
+  },
+  "03_75": {
+    "question": "You are gathering requirements for a complex hospital management system where doctors, nurses, and administrative staff interact with the system differently.<p>Which requirement gathering technique alone would be the least effective for capturing all necessary requirements?</p>",
+    "choices": {
+      "A": { "choice": "Interviews", "correct": false },
+      "B": { "choice": "Joint Application Development (JAD) sessions", "correct": false },
+      "C": { "choice": "Observation", "correct": false },
+      "D": { "choice": "Questionnaires", "correct": true }
+    },
+    "bank": "W-25"
+  },
+  "03_76": {
+    "question": "A company is developing an e-commerce website. Which of the following is a non-functional requirement?",
+    "choices": {
+      "A": { "choice": "The system must allow users to filter products by price, category, and rating.", "correct": false },
+      "B": { "choice": "The system must process at least 1,000 transactions per second during peak hours.", "correct": true },
+      "C": { "choice": "The system must provide users with a shopping cart feature to store selected items.", "correct": false },
+      "D": { "choice": "The system must allow customers to submit product reviews after purchasing.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "03_77": {
+    "question": "A retail store's inventory system frequently runs out of stock, causing delays. The manager suggests ordering more stock every month.<p>Which problem analysis strategy should a systems analyst use to determine if this is the right solution?</p>",
+    "choices": {
+      "A": { "choice": "Root Cause Analysis, to determine if the issue is poor forecasting, supplier delays, or system errors.", "correct": true },
+      "B": { "choice": "Duration Analysis, to examine how long it takes for inventory updates to reflect in the system.", "correct": false },
+      "C": { "choice": "Outcome Analysis, to focus on how improving inventory management would benefit customers.", "correct": false },
+      "D": { "choice": "Benchmarking, to compare how competitors manage inventory.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "03_78": {
+    "question": "A stakeholder requests: \"The system should be easy to use.\"<p>This is a valid requirement that should be added to the system specification.</p>",
+    "choices": {
+      "A": { "choice": "True", "correct": false },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "W-25"
+  },
+  "03_79": {
+    "question": "Skipping the requirements gathering phase can be justified when a company is using an Agile methodology since requirements can be defined later in development.",
+    "choices": {
+      "A": { "choice": "True", "correct": false },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "W-25"
+  },
+  "03_80": {
+    "question": "A start-up wants to develop an innovative mobile app, but their target audience is unclear.<p>Which of the following is the best approach for gathering initial system requirements?</p>",
+    "choices": {
+      "A": { "choice": "Interviews, with company executives to define the system features.", "correct": false },
+      "B": { "choice": "JAD sessions, to quickly align multiple stakeholders.", "correct": false },
+      "C": { "choice": "Prototyping, to gather iterative feedback from potential users.", "correct": true },
+      "D": { "choice": "Benchmarking, to copy the best practices from competitors.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "03_81": {
+    "question": "A university's enrollment process takes two weeks, but an analysis shows that only a few hours of actual work occurs within that period.<p>Which technique should be used to optimize the process?</p>",
+    "choices": {
+      "A": { "choice": "Benchmarking, to compare with other universities.", "correct": false },
+      "B": { "choice": "Duration Analysis, to identify inefficiencies in processing time.", "correct": true },
+      "C": { "choice": "Outcome Analysis, to focus on student satisfaction.", "correct": false },
+      "D": { "choice": "Activity Elimination, to remove steps from the process without evaluation.", "correct": false }
+    },
+    "bank": "W-25"
+  }
+}

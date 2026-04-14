@@ -1,0 +1,771 @@
+{
+  "01_01": {
+    "question": "Linda is a clerk in the accounting department. She was interviewed by David and is excited about the proposed system that will utilize electronic funds transfer. This would be an example of ______.",
+    "choices": {
+      "A": { "choice": "Intangible benefit", "correct": true },
+      "B": { "choice": "Tangible benefit" },
+      "C": { "choice": "Cash flow" },
+      "D": { "choice": "Return on investment" },
+      "E": { "choice": "Break-even analysis" }
+    }
+  },
+  "01_02": {
+    "question": "Jack is going over financial numbers for a proposed project. Which of the following system analyst skills is he exhibiting currently?",
+    "choices": {
+      "A": { "choice": "Technical" },
+      "B": { "choice": "Management" },
+      "C": { "choice": "Interpersonal" },
+      "D": { "choice": "Analytical", "correct": true },
+      "E": { "choice": "Business" }
+    }
+  },
+  "01_03": {
+    "question": "To be compatible, all costs and benefits should use the current value of money since variations over time will (a) not affect the return on investment and (b) it is difficult (or impossible) to estimate future value of money.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "01_04": {
+    "question": "The requirements analyst role includes complete and accurate determination of what the system requirements consist of for all stakeholders.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_05": {
+    "question": "Which of the following project roles would insure that the system conforms to information systems standards?",
+    "choices": {
+      "A": { "choice": "Systems analyst", "correct": true },
+      "B": { "choice": "Project manager" },
+      "C": { "choice": "Change management analyst" },
+      "D": { "choice": "Business analyst" },
+      "E": { "choice": "Infrastructure analyst" }
+    }
+  },
+  "01_06": {
+    "question": "The three factors in the text for a feasibility analysis are: technical feasibility; organizational feasibility and economic feasibility.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_07": {
+    "question": "Kallie is creating use cases, data flow diagrams, and entity relationship diagrams. In what phase of the SDLC would she do this?",
+    "choices": {
+      "A": { "choice": "Design" },
+      "B": { "choice": "Analysis", "correct": true },
+      "C": { "choice": "Planning" },
+      "D": { "choice": "Construction" },
+      "E": { "choice": "Implementation" }
+    }
+  },
+  "01_08": {
+    "question": "Interviewing is generally done in the analysis phase of the SDLC.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_09": {
+    "question": "Another outcome of the planning phase is the:",
+    "choices": {
+      "A": { "choice": "Project plan", "correct": true },
+      "B": { "choice": "Business process document" },
+      "C": { "choice": "System specification document" },
+      "D": { "choice": "Feasibility analysis document" },
+      "E": { "choice": "System proposal document" }
+    }
+  },
+  "01_10": {
+    "question": "Robert is doing an economic analysis using today's dollar values. He is doing:",
+    "choices": {
+      "A": { "choice": "Internal rate of return analysis" },
+      "B": { "choice": "Break-even point analysis" },
+      "C": { "choice": "Net present value analysis", "correct": true },
+      "D": { "choice": "Cash flow analysis" },
+      "E": { "choice": "Return on investment analysis" }
+    }
+  },
+  "01_11": {
+    "question": "Joan's project is to take a fairly straight-forward manual process and make it an electronic process. This will make the processing more efficient. Which of the following requirements analysis strategies is she using?",
+    "choices": {
+      "A": { "choice": "Business process automation", "correct": true },
+      "B": { "choice": "Business process renovation" },
+      "C": { "choice": "Business process internalization" },
+      "D": { "choice": "Business process reengineering" },
+      "E": { "choice": "Business process improvement" }
+    },
+    "explanation": "- Automation = smallest/easiest\n- Improvement = moderate improvement\n- Reenginerring = overhaul"
+  },
+  "01_12": {
+    "question": "Using 'net present value' in calculating economic feasibility will allow for variations in the time value of money.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_13": {
+    "question": "In SDLC, analysis is generally divided into three steps: understanding the as-is system; developing a cost-benefit analysis; and understanding the technical feasibility.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "Cost-benefit analysis and understanding feasibility are done in the planning phase."
+  },
+  "01_14": {
+    "question": "Developing navigation methods, database, and file specifications and what architecture to use would occur in the design phase of the SDLC.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_15": {
+    "question": "Anne has asked users and managers to identify problems with the as-is system and to describe how to solve them in the to-be system. She is probably in the analysis phase of SDLC.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_16": {
+    "question": "Amy is planning on talking with a clerk and a manager in the accounts payable area, a manager in the procurement department, and two vendors. She is probably doing:",
+    "choices": {
+      "A": { "choice": "Documentation analysis" },
+      "B": { "choice": "JAD" },
+      "C": { "choice": "Organizational Feasibility" },
+      "D": { "choice": "Observation" },
+      "E": { "choice": "Interviews", "correct": true }
+    }
+  },
+  "01_17": {
+    "question": "PCM Incorporated will need to purchase new servers for a system. This would be a:",
+    "choices": {
+      "A": { "choice": "Intangible cost" },
+      "B": { "choice": "Intangible benefit" },
+      "C": { "choice": "Ongoing cost" },
+      "D": { "choice": "Operating cost" },
+      "E": { "choice": "Development cost", "correct": true }
+    }
+  },
+  "01_18": {
+    "question": "COMP 1712 is your favorite class. (You must answer correctly AND honestly!)",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False" }
+    },
+    "joke": true
+  },
+  "01_19": {
+    "question": "The three feasibility analyses in the text were: organizational feasibility, technical feasibility, and economic feasibility.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_20": {
+    "question": "Which is NOT true for systems analysts?",
+    "choices": {
+      "A": { "choice": "They are the project sponsors for system proposals", "correct": true },
+      "B": { "choice": "They play a key role in information systems development projects" },
+      "C": { "choice": "They do things and challenge the current way that an organization works" },
+      "D": { "choice": "They create value for an organization" },
+      "E": { "choice": "They enable the organization to perform work better" }
+    }
+  },
+  "01_21": {
+    "question": "A system request will generally have these items: project sponsor; business need; business requirements; business value; special issues or constraints.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_22": {
+    "question": "Which of the following project roles would focus on stakeholder requirements?",
+    "choices": {
+      "A": { "choice": "Infrastructure analyst" },
+      "B": { "choice": "Business analyst" },
+      "C": { "choice": "Requirements analyst", "correct": true },
+      "D": { "choice": "Systems analyst" },
+      "E": { "choice": "Change management analyst" }
+    }
+  },
+  "01_23": {
+    "question": "If the development team of an organization is not familiar with the technologies that may be used, the project should be cancelled.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "01_24": {
+    "question": "Which was NOT given as a method for determining business requirements?",
+    "choices": {
+      "A": { "choice": "Benchmarking", "correct": true },
+      "B": { "choice": "Interviewing" },
+      "C": { "choice": "Observation" },
+      "D": { "choice": "Questionnaires and surveys" },
+      "E": { "choice": "Document analysis" }
+    }
+  },
+  "01_25": {
+    "question": "The normal sequence of SDLC phase outputs (from beginning to end) would be: system request; system proposal; system specifications; and installed system.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_26": {
+    "question": "When compared to a business analyst, the systems analyst will identify how the system will provide business value.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "01_27": {
+    "question": "The champion supports the project with resources and political support.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_28": {
+    "question": "The type of skill that is common to systems analysts to understand how IT can be applied to business situations and to ensure that the IT delivers real business value is:",
+    "choices": {
+      "A": { "choice": "Interpersonal" },
+      "B": { "choice": "Ethical" },
+      "C": { "choice": "Business", "correct": true },
+      "D": { "choice": "Analytical" },
+      "E": { "choice": "Technical" }
+    }
+  },
+  "01_29": {
+    "question": "Because the cost can be immense, _________ is one of the most critical steps in implementation.",
+    "choices": {
+      "A": { "choice": "Coding" },
+      "B": { "choice": "Testing", "correct": true },
+      "C": { "choice": "Documentation" },
+      "D": { "choice": "Developing a conversion strategy" },
+      "E": { "choice": "Training" }
+    }
+  },
+  "01_30": {
+    "question": "Which of the following project roles would identify how technology can improve business processes?",
+    "choices": {
+      "A": { "choice": "Change management analyst" },
+      "B": { "choice": "Infrastructure analyst" },
+      "C": { "choice": "Business analyst" },
+      "D": { "choice": "Requirements analyst" },
+      "E": { "choice": "Systems analyst", "correct": true }
+    }
+  },
+  "01_31": {
+    "question": "Moderate changes to existing processes falls under the _________ analysis.",
+    "choices": {
+      "A": { "choice": "Business process blue-skying (BPB)" },
+      "B": { "choice": "Business process improvement (BPI)", "correct": true },
+      "C": { "choice": "Business process automation (BPA)" },
+      "D": { "choice": "Business process reengineering (BPR)" },
+      "E": { "choice": "Business process efficiency (BPE)" }
+    },
+    "explanation": "- Automation = smallest/easiest improvement\n- Improvement = moderate improvement\n- Reenginerring = complete overhaul, big improvement"
+  },
+  "01_32": {
+    "question": "Which is an activity the users probably will NOT do on a project?",
+    "choices": {
+      "A": { "choice": "Have some official roles on the project team" },
+      "B": { "choice": "Perform hands-on activities for the project" },
+      "C": { "choice": "Be assigned specific tasks to perform (with clear deadlines)" },
+      "D": { "choice": "Budget funds for the project", "correct": true },
+      "E": { "choice": "Make decisions that influence the project" }
+    }
+  },
+  "01_33": {
+    "question": "Because of the need to be focused on providing information about the business value of a system, a systems analyst will probably have much training or experience in programming or application development.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "01_34": {
+    "question": "Which phase is generally the longest and most expensive part of the development process?",
+    "choices": {
+      "A": { "choice": "Implementation", "correct": true },
+      "B": { "choice": "Design" },
+      "C": { "choice": "Analysis" },
+      "D": { "choice": "Planning" },
+      "E": { "choice": "Feasibility" }
+    }
+  },
+  "01_35": {
+    "question": "TJ has prepared a spreadsheet where the total benefits are $182,000; the total cumulative costs are $120,000. The ROI would be:",
+    "choices": {
+      "A": { "choice": "About 34%" },
+      "B": { "choice": "Less than 20%" },
+      "C": { "choice": "About 51.7%", "correct": true },
+      "D": { "choice": "About 65.3%" },
+      "E": { "choice": "62,000" }
+    },
+    "explanation": "ROI<br>\n= (benefit - cost)/cost<br>\n= (182k - 120k)/120k< = 0.517<br>\n= 51.7%"
+  },
+  "01_36": {
+    "question": "Determining business requirements is generally done in the planning phase of the SDLC.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's the analysis phase."
+  },
+  "01_37": {
+    "question": "The outcome of the planning phase is the:",
+    "choices": {
+      "A": { "choice": "System proposal document" },
+      "B": { "choice": "System specification document" },
+      "C": { "choice": "Test plan" },
+      "D": { "choice": "Business process document" },
+      "E": { "choice": "System request document", "correct": true }
+    },
+    "explanation": "Outcomes:\n- Planning: system request\n- Analysis: system proposal\n- Planning: system specification \n- Implementation: the system itself\n\n\"Business process document\" and \"Test plan\" are made up."
+  },
+  "01_38": {
+    "question": "The primary output of the analysis phase is the system proposal.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_39": {
+    "question": "The question 'Can we build it' is asked in the design phase.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's the planning phase, specifically, the feasibility analysis."
+  },
+  "01_40": {
+    "question": "Systems that are cancelled or abandoned are frequently due to a lack of clarity about how the system should support an organization's goals and improve processes..",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_41": {
+    "question": "Which of the following project roles would analyze the key business aspects of the system?",
+    "choices": {
+      "A": { "choice": "Change management analyst" },
+      "B": { "choice": "Infrastructure analyst" },
+      "C": { "choice": "Business analyst", "correct": true },
+      "D": { "choice": "Systems analyst" },
+      "E": { "choice": "Project manager" }
+    }
+  },
+  "01_42": {
+    "question": "Wayne is a senior director of finance. His company only recently came under Sarbanes-Oxley regulations and is the project sponsor to become compliant. He realizes that examining the as-is system may not be much help as the regulations are so radical that a major analysis and design project must be completed to make the company compliant. He is leaning towards: ______________",
+    "choices": {
+      "A": { "choice": "Business process reengineering", "correct": true },
+      "B": { "choice": "Business process improvement" },
+      "C": { "choice": "Business process automation" },
+      "D": { "choice": "Business process renovation" },
+      "E": { "choice": "Business process internalization" }
+    },
+    "explanation": "- Automation = smallest/easiest improvement\n- Improvement = moderate improvement\n- Reenginerring = overhaul"
+  },
+  "01_43": {
+    "question": "Which of the following project roles would serve as a primary point of contact for a project?",
+    "choices": {
+      "A": { "choice": "Project sponsor", "correct": true },
+      "B": { "choice": "Infrastructure analyst" },
+      "C": { "choice": "Business analyst" },
+      "D": { "choice": "Systems analyst" },
+      "E": { "choice": "Change management analyst" }
+    }
+  },
+  "01_44": {
+    "question": "Ramona is preparing an economic feasibility study. She is calculating the payback period. She is calculating:",
+    "choices": {
+      "A": { "choice": "Return on investment" },
+      "B": { "choice": "Cash flow" },
+      "C": { "choice": "Internal rate of return" },
+      "D": { "choice": "Net present value" },
+      "E": { "choice": "Break-even point", "correct": true }
+    }
+  },
+  "01_45": {
+    "question": "Rocky is dealing one-on-one with users and business managers (including some that have little experience with technology). He is demonstrating what system analyst skill?",
+    "choices": {
+      "A": { "choice": "Analytical" },
+      "B": { "choice": "Ethical" },
+      "C": { "choice": "Interpersonal", "correct": true },
+      "D": { "choice": "Technical" },
+      "E": { "choice": "Business" }
+    }
+  },
+  "01_46": {
+    "question": "Ramya is preparing an economic feasibility study. She has a calculation where she takes total benefits minus total costs and divides that answer by the total costs. She is calculating:",
+    "choices": {
+      "A": { "choice": "Net present value" },
+      "B": { "choice": "Break-even point" },
+      "C": { "choice": "Internal rate of return" },
+      "D": { "choice": "Return on investment", "correct": true },
+      "E": { "choice": "Cash flow" }
+    }
+  },
+  "01_47": {
+    "question": "Which of the following project roles would probably make a presentation about the objectives of a proposed project and its benefits to executives who will benefit directly from the project?",
+    "choices": {
+      "A": { "choice": "Chief Information Officer (CIO)" },
+      "B": { "choice": "Champion", "correct": true },
+      "C": { "choice": "Requirements analyst" },
+      "D": { "choice": "Project manager" },
+      "E": { "choice": "Systems analyst" }
+    }
+  },
+  "01_48": {
+    "question": "Which would normally NOT be a reason for a project?",
+    "choices": {
+      "A": { "choice": "An open source platform has just come on the market", "correct": true },
+      "B": { "choice": "When a business need has been identified" },
+      "C": { "choice": "An existing system just isn't working properly and the workaround is tedious" },
+      "D": { "choice": "A consultant has suggested a new customer relationship management system" },
+      "E": { "choice": "To support a new business initiative" }
+    }
+  },
+  "01_49": {
+    "question": "Which is NOT an attribute of a systems analyst?",
+    "choices": {
+      "A": { "choice": "Understanding what to change" },
+      "B": { "choice": "Selecting which projects to approve", "correct": true },
+      "C": { "choice": "Serving as a change agent" },
+      "D": { "choice": "Convincing others of the need to change" },
+      "E": { "choice": "Knowing how to change it" }
+    }
+  },
+  "01_50": {
+    "question": "The primary goal of a system is to create value for the organization.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_51": {
+    "question": "When compared to a systems analyst, the business analyst will probably have more responsibility for determining business value.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_52": {
+    "question": "The key person in the SDLC is the systems analyst who analyzed the business situation, identifies opportunities for improvements and design an information system to implement the improvements.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_53": {
+    "question": "Chang is working on \"How will this system work.\" What SDLC phase is he in?",
+    "choices": {
+      "A": { "choice": "Analysis" },
+      "B": { "choice": "Implementation" },
+      "C": { "choice": "Transition" },
+      "D": { "choice": "Design", "correct": true },
+      "E": { "choice": "Planning" }
+    }
+  },
+  "01_54": {
+    "question": "The document that describes the business reasons for building a system and the value that the system is expected to provide is called the \"System Proposal.\"",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "It's the System Request, the outcome of the Planning phase.\n\nSystem Proposal is the outcome of the Analysis phase, which describes the requirements of the system."
+  },
+  "01_55": {
+    "question": "Becky is a systems analyst for Laswell Consulting. She is attending a three-day intensive workshop on developing applications in php. What systems analyst skill is she working on?",
+    "choices": {
+      "A": { "choice": "Business" },
+      "B": { "choice": "Technical", "correct": true },
+      "C": { "choice": "Interpersonal" },
+      "D": { "choice": "Ethical" },
+      "E": { "choice": "Analytical" }
+    }
+  },
+  "01_56": {
+    "question": "Systems analysis and design projects are highly effective, with less than 3% of all projects cancelled or abandoned.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "01_57": {
+    "question": "The outcome of the design phase is the:",
+    "choices": {
+      "A": { "choice": "System specification document", "correct": true },
+      "B": { "choice": "System request document" },
+      "C": { "choice": "System proposal document" },
+      "D": { "choice": "Feasibility analysis document" },
+      "E": { "choice": "Business process document" }
+    },
+    "explanation": "Outcomes:\n- Planning: System request\n- Analysis: System proposal\n- Design: System specification\n- Implementation: The system itself\n\n\"Business process document\" is not a thing. Feasibility analysis is part of the system request."
+  },
+  "01_58": {
+    "question": "The project sponsor should have an idea of the business value to be gained from the system.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_59": {
+    "question": "The SDLC generally can be broken into four phases: planning, analysis, design and implementation.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_60": {
+    "question": "Juan is creating use cases. He is working in the design phase of the SDLC.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "01_61": {
+    "question": "The business analyst role focuses on the business issues surrounding the system.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_62": {
+    "question": "The primary output of the planning phase is the system request.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_63": {
+    "question": "Michaela is a systems analyst who is determining business requirements. What would most likely be the SDLC phase for her?",
+    "choices": {
+      "A": { "choice": "Design" },
+      "B": { "choice": "Planning" },
+      "C": { "choice": "Analysis", "correct": true },
+      "D": { "choice": "Business requirements are not developed by systems analysts, but by business analysts" },
+      "E": { "choice": "Implementation" }
+    },
+    "explanation": "Determining the business requirements of a system is a step inside the analysis phase of the SDLC."
+  },
+  "01_64": {
+    "question": "The planning phase of the SDLC will have two steps: project initiation and requirements determination.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "explanation": "The two steps of the Planning phase are feasibility analysis and project initiation. Requirements determination is in the Analysis phase."
+  },
+  "01_65": {
+    "question": "Alice is calculating whether a system will lower costs or increase revenues. What SDLC phase is she in?",
+    "choices": {
+      "A": { "choice": "Planning", "correct": true },
+      "B": { "choice": "Analysis" },
+      "C": { "choice": "Design" },
+      "D": { "choice": "Evaluation" },
+      "E": { "choice": "Implementation" }
+    }
+  },
+  "01_66": {
+    "question": "The outcome of the analysis phase is the:",
+    "choices": {
+      "A": { "choice": "Feasibility analysis document" },
+      "B": { "choice": "System request document" },
+      "C": { "choice": "Business process document" },
+      "D": { "choice": "System specification document" },
+      "E": { "choice": "System proposal document", "correct": true }
+    },
+    "explanation": "Outcomes:\n- Planning: system request\n- Analysis: system proposal\n- Planning: system specification\n- Implementation: the system itself\n\n\"Business process document\" is not a thing. Feasibility analysis is part of the system request."
+  },
+  "01_67": {
+    "question": "The type of skill that is common to systems analysts to deal fairly and honestly with other project team members is:",
+    "choices": {
+      "A": { "choice": "Interpersonal" },
+      "B": { "choice": "Technical" },
+      "C": { "choice": "Business" },
+      "D": { "choice": "Ethical", "correct": true },
+      "E": { "choice": "Analytical" }
+    }
+  },
+  "01_68": {
+    "question": "Numerous studies report that projects involving information technology experience failure rates from 30% - 70%.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_69": {
+    "question": "A support plan for the system is established in the implementation phase of the SDLC.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    }
+  },
+  "01_70": {
+    "question": "Systems analysts are generally experts in business, finance, and application development.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    }
+  },
+  "01_71": {
+    "question": "Even though the work we do in different phases of SDLC might mix and match in various patterns, there is generally an order/sequence to these phases.",
+    "choices": {
+      "A": { "choice": "True", "correct": true },
+      "B": { "choice": "False" }
+    },
+    "bank": "F-24"
+  },
+  "01_72": {
+    "question": "In what phase of the SDLC do you focus on the reason for building a system?",
+    "choices": {
+      "A": { "choice": "Design" },
+      "B": { "choice": "Implementation" },
+      "C": { "choice": "Planning", "correct": true },
+      "D": { "choice": "Analysis" }
+    },
+    "bank": "F-24"
+  },
+  "01_73": {
+    "question": "How would you describe the following piece of information.<p>As a faculty in BCIT I get to see my weekly schedule on my.bcit.ca. However I have to mannually recreate that scheduole on my person calendar. If there was a way to export the schedule to outlook calendar, that would save me a lot of time.",
+    "choices": {
+      "A": { "choice": "It's describing a problem with an as-is system.", "correct": true },
+      "B": { "choice": "It's suggesting a way to improve the to-be system." },
+      "C": { "choice": "It's describing a problem with a to-be system." },
+      "D": { "choice": "It's describing a requirement for the to-be system", "correct": true }
+    },
+    "multiSelect": true,
+    "bank": "F-24"
+  },
+  "01_74": {
+    "question": "It is only the system analyst that can sponsor a project in an organization.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "F-24"
+  },
+  "01_75": {
+    "question": "The system request should be submitted along side with a feasibility analysis, so that the approval committee can make decision based on all factors.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "F-24"
+  },
+  "01_76": {
+    "question": "As long as the project benefits are higher than the project costs, we say the project is economically feasible.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "F-24"
+  },
+  "01_77": {
+    "question": "Why should the value of projects be evaluated over time?",
+    "choices": {
+      "A": { "choice": "Because the value of inflows and outflows might change year by year.", "correct": true },
+      "B": { "choice": "Because the value of money changes over time.", "correct": true },
+      "C": { "choice": "Because a system that is not profitable now, might become profitable next year.", "correct": true },
+      "D": { "choice": "Because a system that is profitable now, might become a burden next year.", "correct": true }
+    },
+    "multiSelect": true,
+    "bank": "F-24"
+  },
+  "01_78": {
+    "question": "Any system that is technically and economically feasible, will ultimately be accepted by its users and incorporated into the ongoing operations of the organizations.",
+    "choices": {
+      "A": { "choice": "True" },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "F-24"
+  },
+  "01_79": {
+    "question": "A company is considering two system development projects.<ul><li>Project A has a higher NPV but requires a technology stack that the company has no prior experience with.</li><li>Project B has a lower NPV but fits within the company's existing technical expertise.</li></ul>As a systems analyst, what should you recommend?",
+    "choices": {
+      "A": { "choice": "Select Project A because higher NPV means higher feasibility.", "correct": false },
+      "B": { "choice": "Select Project B because the company has experience with the required technology.", "correct": false },
+      "C": { "choice": "Conduct a technical feasibility assessment to evaluate the risks of Project A before making a decision.", "correct": true },
+      "D": { "choice": "Recommend Project A immediately, since the team can always learn new technologies later.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "01_80": {
+    "question": "A systems analyst's primary role is to focus on writing efficient code to ensure system performance.",
+    "choices": {
+      "A": { "choice": "True", "correct": false },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "W-25"
+  },
+  "01_81": {
+    "question": "A hospital's appointment scheduling system has long wait times due to manual data entry and inefficient doctor availability tracking.<p>As a systems analyst, what is the most effective long-term solution?</p>",
+    "choices": {
+      "A": { "choice": "Automate appointment booking using AI to minimize human involvement.", "correct": false },
+      "B": { "choice": "Reengineer the entire scheduling process, removing inefficiencies before considering automation.", "correct": true },
+      "C": { "choice": "Train employees to enter data faster to reduce wait times.", "correct": false },
+      "D": { "choice": "Increase staff numbers to handle the scheduling workload more efficiently.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "01_82": {
+    "question": "A project with a negative Net Present Value (NPV) should always be rejected because it is not economically feasible.",
+    "choices": {
+      "A": { "choice": "True", "correct": false },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "W-25"
+  },
+  "01_83": {
+    "question": "A university is considering an online grading system for faculty. Which stakeholder group is most likely to resist the change and why?",
+    "choices": {
+      "A": { "choice": "Students, because they will need to learn a new system.", "correct": false },
+      "B": { "choice": "IT Department, because maintaining the system adds additional workload.", "correct": false },
+      "C": { "choice": "Professors, because they might not trust the new system's reliability.", "correct": true },
+      "D": { "choice": "University Administration, because they make decisions at a higher level and are not directly affected.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "01_84": {
+    "question": "A system request should focus on listing the desired technical features rather than the business need for the system.",
+    "choices": {
+      "A": { "choice": "True", "correct": false },
+      "B": { "choice": "False", "correct": true }
+    },
+    "bank": "W-25"
+  },
+
+  "01_85": {
+    "question": "A logistics company is implementing a new inventory tracking system. Employees are reluctant because they fear job loss due to automation.<p>As a systems analyst, what strategy should you recommend to increase adoption?</p>",
+    "choices": {
+      "A": { "choice": "Offer training to employees on how the new system can support their jobs rather than replace them.", "correct": true },
+      "B": { "choice": "Proceed with the system rollout since automation is inevitable.", "correct": false },
+      "C": { "choice": "Recommend canceling the project due to employee resistance.", "correct": false },
+      "D": { "choice": "Reduce features in the new system to minimize disruption.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "01_86": {
+    "question": "A retail company is evaluating whether to improve its checkout process.<p>Which approach reflects Business Process Improvement (BPI) rather than Business Process Reengineering (BPR)?</p>",
+    "choices": {
+      "A": { "choice": "Redesigning the entire checkout experience with new technology.", "correct": false },
+      "B": { "choice": "Removing unnecessary checkout steps to speed up transactions.", "correct": true },
+      "C": { "choice": "Replacing cashiers with a fully automated system.", "correct": false },
+      "D": { "choice": "Eliminating the checkout process entirely and switching to an online-only store.", "correct": false }
+    },
+    "bank": "W-25"
+  },
+  "01_87": {
+    "question": "A team completed a feasibility study but later faced serious technical challenges because they ignored system integration risks.<p>Which feasibility factor did they likely overlook?</p>",
+    "choices": {
+      "A": { "choice": "Economic feasibility", "correct": false },
+      "B": { "choice": "Organizational feasibility", "correct": false },
+      "C": { "choice": "Technical feasibility", "correct": true },
+      "D": { "choice": "Legal feasibility", "correct": false }
+    },
+    "bank": "W-25"
+  }
+}
