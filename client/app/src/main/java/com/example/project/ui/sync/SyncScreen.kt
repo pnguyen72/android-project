@@ -62,12 +62,6 @@ fun SyncScreen(innerPadding: PaddingValues, repo: SyncRepository) {
             return@Column
         }
 
-        val serverStatus = uiState.serverStatus
-        if (serverStatus == null) {
-            Text("Server unreachable", style = MaterialTheme.typography.bodyLarge)
-            return@Column
-        }
-
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -107,6 +101,12 @@ fun SyncScreen(innerPadding: PaddingValues, repo: SyncRepository) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            return@Column
+        }
+
+        val serverStatus = uiState.serverStatus
+        if (serverStatus == null) {
+            Text(text = "Server unreachable.", color = MaterialTheme.colorScheme.error)
             return@Column
         }
 

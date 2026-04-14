@@ -62,7 +62,6 @@ fun PieChart(groups: List<GroupStudyTime>) {
     if (totalSeconds == 0L) {
         Text(
             text = "No data available",
-            style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center
         )

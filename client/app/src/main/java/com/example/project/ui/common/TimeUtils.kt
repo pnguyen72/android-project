@@ -1,6 +1,5 @@
 package com.example.project.ui.common
 
-import androidx.compose.ui.graphics.Color
 import com.example.project.data.entity.StudySessionEntity
 import java.time.DayOfWeek
 import java.time.Instant
@@ -108,14 +107,3 @@ fun YearMonth.toCalendarGrid(): List<LocalDate?> {
     return grid
 }
 
-enum class HeatLevel(val color: Color) {
-    NONE(Color(0xFFE0E0E0)), // gray
-    LOW(Color(0xFFB2FF59)), // light green
-    HIGH(Color(0xFF388E3C)) // dark green
-}
-
-fun Long?.toHeatLevel(): HeatLevel = when {
-    this == 0L || this == null -> HeatLevel.NONE
-    this < 3600L -> HeatLevel.LOW
-    else -> HeatLevel.HIGH
-}

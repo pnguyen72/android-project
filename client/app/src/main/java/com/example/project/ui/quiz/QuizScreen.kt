@@ -1,5 +1,6 @@
 package com.example.project.ui.quiz
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -85,33 +86,6 @@ fun QuizScreen(
     }
 }
 
-const val CORRECT_COLOR = 0xFF4CAF50
-const val INCORRECT_COLOR = 0xFFE53935
-
-@Composable
-fun FeedbackCard(isCorrect: Boolean) {
-    Card(
-        modifier = Modifier
-            .width(200.dp)
-            .height(100.dp), colors = CardDefaults.cardColors(
-            Color(if (isCorrect) CORRECT_COLOR else INCORRECT_COLOR)
-        ), shape = RoundedCornerShape(16.dp)
-    ) {
-        Box(
-            modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = if (isCorrect) "Correct" else "Incorrect",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.headlineMedium
-            )
-        }
-    }
-}
-
 @Composable
 fun QuestionCard(
     questionId: String,
@@ -132,9 +106,7 @@ fun QuestionCard(
             shape = RoundedCornerShape(16.dp),
             elevation = CardDefaults.cardElevation(4.dp)
         ) {
-            Box(
-                modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
-            ) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
                     text = prompt,
                     style = MaterialTheme.typography.headlineMedium,
@@ -142,6 +114,36 @@ fun QuestionCard(
                     modifier = Modifier.fillMaxWidth()
                 )
             }
+        }
+    }
+}
+
+
+private fun Boolean.getColor(isDark: Boolean) = if (this) {
+    if (isDark) Color(0xFF1B5E20) else Color(0xFF4CAF50)
+} else {
+    if (isDark) Color(0xFFB71C1C) else Color(0xFFF44336)
+}
+
+@Composable
+fun FeedbackCard(isCorrect: Boolean) {
+    val isDark = isSystemInDarkTheme()
+    Card(
+        modifier = Modifier
+            .width(200.dp)
+            .height(100.dp),
+        colors = CardDefaults.cardColors(isCorrect.getColor(isDark)),
+        shape = RoundedCornerShape(16.dp),
+    ) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text(
+                text = if (isCorrect) "Correct" else "Incorrect",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.headlineMedium
+            )
         }
     }
 }

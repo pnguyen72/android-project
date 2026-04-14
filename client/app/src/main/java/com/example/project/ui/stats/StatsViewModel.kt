@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.project.data.dao.GroupStudyTime
 import com.example.project.data.repo.LocalRepository
-import com.example.project.ui.common.HeatLevel
 import com.example.project.ui.common.Streaks
 import com.example.project.ui.common.aggregateByDate
 import com.example.project.ui.common.calculateStreaks
@@ -15,7 +14,6 @@ import com.example.project.ui.common.getTodayEpochRange
 import com.example.project.ui.common.toCalendarGrid
 import com.example.project.ui.common.toDate
 import com.example.project.ui.common.toEpochRange
-import com.example.project.ui.common.toHeatLevel
 import com.example.project.ui.common.toYearMonth
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
@@ -26,6 +24,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.YearMonth
 
+
+enum class HeatLevel { NONE, LOW, HIGH }
+
+fun Long?.toHeatLevel(): HeatLevel = when {
+    this == 0L || this == null -> HeatLevel.NONE
+    this < 3600L -> HeatLevel.LOW
+    else -> HeatLevel.HIGH
+}
 
 data class StudyTime(val today: Long, val thisWeek: Long, val thisMonth: Long)
 
@@ -92,9 +98,7 @@ class StatsViewModel(private val repo: LocalRepository) : ViewModel() {
         suspend fun changeMonth(month: YearMonth) {
             val earliestMonth = earliestMonthDeferred.await() ?: return
             loadMonthData(
-                month,
-                hasPrev = month > earliestMonth,
-                hasNext = month < thisMonth
+                month, hasPrev = month > earliestMonth, hasNext = month < thisMonth
             )
         }
 
@@ -115,17 +119,12 @@ class StatsViewModel(private val repo: LocalRepository) : ViewModel() {
         override val state get() = uiState.value.heatmap
 
         override suspend fun loadMonthData(month: YearMonth, hasPrev: Boolean, hasNext: Boolean) {
-            val dailyDuration = repo
-                .studySessions(month.toEpochRange())
-                .aggregateByDate()
+            val dailyDuration = repo.studySessions(month.toEpochRange()).aggregateByDate()
             val heatLevels = month.toCalendarGrid().map { date ->
                 if (date == null) null else dailyDuration[date].toHeatLevel()
             }
             val heatmap = MonthlyState(
-                month = month,
-                data = heatLevels,
-                hasPrevMonth = hasPrev,
-                hasNextMonth = hasNext
+                month = month, data = heatLevels, hasPrevMonth = hasPrev, hasNextMonth = hasNext
             )
             _uiState.update { it.copy(heatmap = heatmap) }
         }
