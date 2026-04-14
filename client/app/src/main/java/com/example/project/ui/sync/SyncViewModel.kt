@@ -13,20 +13,17 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 
-data class ServerStatus(val lastSyncEpoch: Long?)
-
 data class SyncUiState(
     val inputSecret: String = "",
     val secret: String? = null,
     val isSecretLoaded: Boolean = false,
     val isToggling: Boolean = false,
-    val serverStatus: ServerStatus? = null,
+    val lastSyncEpoch: Long? = null
 ) {
     val isSyncEnabled get() = secret != null
 }
 
 class SyncViewModel(private val repo: SyncRepository) : ViewModel() {
-
     private val _uiState = MutableStateFlow(SyncUiState())
     val uiState: StateFlow<SyncUiState> = _uiState.asStateFlow()
 
@@ -53,12 +50,8 @@ class SyncViewModel(private val repo: SyncRepository) : ViewModel() {
         val result = repo.syncStatus()
         if (result.isSuccess) {
             _uiState.update {
-                it.copy(
-                    serverStatus = ServerStatus(lastSyncEpoch = result.getOrNull())
-                )
+                it.copy(lastSyncEpoch = result.getOrNull())
             }
-        } else {
-            _uiState.update { it.copy(serverStatus = null) }
         }
     }
 

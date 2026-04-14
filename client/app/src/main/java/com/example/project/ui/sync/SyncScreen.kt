@@ -104,9 +104,13 @@ fun SyncScreen(innerPadding: PaddingValues, repo: SyncRepository) {
             return@Column
         }
 
-        val serverStatus = uiState.serverStatus
-        if (serverStatus == null) {
-            Text("Server unreachable.", color = MaterialTheme.colorScheme.error)
+        val lastSyncEpoch = uiState.lastSyncEpoch
+        if (lastSyncEpoch == null) {
+            Text(
+                "Server unreachable",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.error
+            )
             return@Column
         }
 
@@ -116,7 +120,7 @@ fun SyncScreen(innerPadding: PaddingValues, repo: SyncRepository) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                "Last sync: ${serverStatus.lastSyncEpoch.toRelativeTime()}",
+                "Last sync: ${lastSyncEpoch.toRelativeTime()}",
                 style = MaterialTheme.typography.bodyMedium
             )
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {

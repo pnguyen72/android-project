@@ -6,7 +6,7 @@ import {
 	text,
 } from "drizzle-orm/sqlite-core";
 
-export const user = sqliteTable("user", {
+export const users = sqliteTable("users", {
 	id: text("id").notNull().primaryKey(),
 	lastSyncEpoch: integer("last_sync_epoch").notNull(),
 });
@@ -16,7 +16,7 @@ export const questionProgress = sqliteTable(
 	{
 		userId: text("user_id")
 			.notNull()
-			.references(() => user.id),
+			.references(() => users.id),
 		questionId: text("question_id").notNull(),
 		isMastered: integer("is_mastered", { mode: "boolean" }).notNull(),
 		lastAttemptEpoch: integer("last_attempt_epoch").notNull(),
@@ -27,12 +27,12 @@ export const questionProgress = sqliteTable(
 	],
 );
 
-export const studySession = sqliteTable(
-	"studySession",
+export const studySessions = sqliteTable(
+	"study_sessions",
 	{
 		userId: text("user_id")
 			.notNull()
-			.references(() => user.id),
+			.references(() => users.id),
 		startEpoch: integer("start_epoch").notNull(),
 		endEpoch: integer("end_epoch").notNull(),
 		groupId: text("group_id").notNull(),

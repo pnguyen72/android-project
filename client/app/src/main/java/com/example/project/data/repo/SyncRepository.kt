@@ -9,6 +9,7 @@ import io.ktor.client.call.body
 import io.ktor.client.plugins.api.createClientPlugin
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
+import io.ktor.client.request.post
 import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
@@ -16,8 +17,6 @@ import io.ktor.http.contentType
 import io.ktor.serialization.gson.gson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import kotlin.uuid.ExperimentalUuidApi
-import kotlin.uuid.Uuid
 
 private data class SyncPayload(
     val progress: List<QuestionProgressEntity>? = null,
@@ -25,21 +24,25 @@ private data class SyncPayload(
 )
 
 private const val SERVER = "http://10.83.66.181:3000/api"
+private const val REGISTER = "$SERVER/register"
 private const val STATUS = "$SERVER/status"
 private const val PUSH = "$SERVER/push"
 private const val FORCE_PUSH = "$SERVER/force-push"
 private const val PULL = "$SERVER/pull"
-
 
 class SyncRepository(private val db: AppDatabase, private val externalScope: CoroutineScope) {
     private val client = HttpClient {
         install(ContentNegotiation) { gson() }
         install(createClientPlugin("SecretHeaderPlugin") {
             onRequest { it, _ ->
+                if (it.url.toString().startsWith(REGISTER)) {
+                    // No header for register request
+                    return@onRequest
+                }
                 if (secret == null) {
                     throw IllegalStateException("Missing secret for sync request")
                 }
-                it.headers.append("Authorization", "Bearer $secret")
+                it.headers.append("Authorization", "$secret")
             }
         })
     }
@@ -57,20 +60,22 @@ class SyncRepository(private val db: AppDatabase, private val externalScope: Cor
 
     fun secretFlow() = db.syncPrefDao().secretFlow()
 
-    @OptIn(ExperimentalUuidApi::class)
-    suspend fun enable(secret: String) = if (this.secret != null) {
+
+    suspend fun enable(customSecret: String) = if (this.secret != null) {
         Result.failure(IllegalStateException("Sync already enabled"))
     } else try {
-        val isNewAccount = secret.isBlank()
-        val secret = if (isNewAccount) Uuid.random().toHexString() else secret
-        this.secret = secret
-        if (isNewAccount) {
+        val resultSecret = if (customSecret.isBlank()) {
+            val newSecret = client.post(REGISTER) { setBody("") }.body<String>()
+            this.secret = newSecret
             forcePush().getOrThrow()
+            newSecret
         } else {
+            this.secret = customSecret
             pull().getOrThrow()
+            customSecret
         }
-        setSecret(secret)
-        Result.success(secret)
+        setSecret(resultSecret)
+        Result.success(resultSecret)
     } catch (e: Exception) {
         e.printStackTrace()
         this.secret = null
@@ -108,7 +113,7 @@ class SyncRepository(private val db: AppDatabase, private val externalScope: Cor
     }
 
     suspend fun syncStatus() = try {
-        val response = client.get(STATUS).body<Long?>()
+        val response = client.get(STATUS).body<Long>()
         Result.success(response)
     } catch (e: Exception) {
         e.printStackTrace()

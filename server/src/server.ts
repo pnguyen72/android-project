@@ -1,11 +1,13 @@
 import crypto from "node:crypto";
-import Database from "better-sqlite3";
+import Sqlite3 from "better-sqlite3";
 import { eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import { type FastifyReply, type FastifyRequest, fastify } from "fastify";
-import { questionProgress, studySession, user } from "./schema.js";
+import { questionProgress, studySessions, users } from "./schema.js";
 
-const DB_PATH = "server.db";
+const DB_FILE = "server.db";
+
+const REGISTER = "/api/register";
 const STATUS = "/api/status";
 const PULL = "/api/pull";
 const PUSH = "/api/push";
@@ -35,78 +37,91 @@ type SyncPayload<T extends "in" | "out"> = {
 	sessions: SessionDTO[] | (T extends "in" ? null : never);
 };
 
+type Database = ReturnType<typeof drizzle>;
 const withAuth =
-	<Body, Reply>(handler: (userId: string, payload: Body) => Promise<Reply>) =>
-	async (request: FastifyRequest, reply: FastifyReply) => {
+	<In, Out>(
+		db: Database,
+		handler: (user: typeof users._.inferSelect, payload: In) => Promise<Out>,
+	) =>
+	(request: FastifyRequest, reply: FastifyReply) => {
 		const { authorization: secret } = request.headers;
 		if (!secret) {
 			return reply.code(401).send();
 		}
 
-		const userId = hash(secret);
-		const response = await handler(userId, request.body as Body);
-		reply.status(200).send(response);
+		const user = db
+			.select()
+			.from(users)
+			.where(eq(users.id, hash(secret)))
+			.get();
+		if (!user) {
+			return reply.code(401).send();
+		}
+
+		return handler(user, request.body as In)
+			.then((res) => reply.status(200).send(res))
+			.catch(() => reply.status(500).send());
 	};
 
-type Transaction = Parameters<
-	Parameters<ReturnType<typeof drizzle>["transaction"]>[0]
->[0];
+type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
 const updateSyncEpoch = (tx: Transaction, userId: string) =>
 	tx
-		.insert(user)
+		.insert(users)
 		.values({ id: userId, lastSyncEpoch: Math.round(Date.now() / 1000) })
 		.onConflictDoUpdate({
-			target: user.id,
+			target: users.id,
 			set: { lastSyncEpoch: sql`excluded.last_sync_epoch` },
 		});
 
 export function startServer() {
-	const sqlite = new Database(DB_PATH);
+	const sqlite = new Sqlite3(DB_FILE);
 	const db = drizzle(sqlite);
 	const app = fastify();
 
 	app.addHook("onClose", sqlite.close);
 
+	app.post(REGISTER, async (_, reply) => {
+		const secret = crypto.randomBytes(32).toString("hex");
+		await db.insert(users).values({
+			id: hash(secret),
+			lastSyncEpoch: Math.round(Date.now() / 1000),
+		});
+		reply.status(200).send(secret);
+	});
+
 	app.get(
 		STATUS,
-		withAuth<void, number | null>(
-			async (userId) =>
-				db
-					.select(pick(user, ["lastSyncEpoch"]))
-					.from(user)
-					.where(eq(user.id, userId))
-					.get()?.lastSyncEpoch ?? null,
-		),
+		withAuth<void, number>(db, async (user) => user.lastSyncEpoch),
 	);
 
 	app.get(
 		PULL,
-		withAuth<void, SyncPayload<"out">>(async (userId) => ({
+		withAuth<void, SyncPayload<"out">>(db, async (user) => ({
 			progress: db
 				.select(
 					// biome-ignore format: one line
 					pick(questionProgress, ["questionId", "lastAttemptEpoch", "isMastered"]),
 				)
 				.from(questionProgress)
-				.where(eq(questionProgress.userId, userId))
+				.where(eq(questionProgress.userId, user.id))
 				.all(),
 			sessions: db
-				.select(pick(studySession, ["startEpoch", "endEpoch", "groupId"]))
-				.from(studySession)
-				.where(eq(studySession.userId, userId))
+				.select(pick(studySessions, ["startEpoch", "endEpoch", "groupId"]))
+				.from(studySessions)
+				.where(eq(studySessions.userId, user.id))
 				.all(),
 		})),
 	);
 
 	app.put(
 		PUSH,
-		withAuth<SyncPayload<"in">, void>((userId, { progress, sessions }) =>
+		withAuth<SyncPayload<"in">, void>(db, (user, { progress, sessions }) =>
 			db.transaction(async (tx) => {
-				await updateSyncEpoch(tx, userId);
+				await updateSyncEpoch(tx, user.id);
 				if (progress?.length) {
 					await tx
 						.insert(questionProgress)
-						.values(progress.map((p) => ({ ...p, userId })))
+						.values(progress.map((p) => ({ ...p, userId: user.id })))
 						.onConflictDoUpdate({
 							target: [questionProgress.userId, questionProgress.questionId],
 							set: {
@@ -117,10 +132,10 @@ export function startServer() {
 				}
 				if (sessions?.length) {
 					await tx
-						.insert(studySession)
-						.values(sessions.map((s) => ({ ...s, userId })))
+						.insert(studySessions)
+						.values(sessions.map((s) => ({ ...s, userId: user.id })))
 						.onConflictDoUpdate({
-							target: [studySession.userId, studySession.startEpoch],
+							target: [studySessions.userId, studySessions.startEpoch],
 							set: { endEpoch: sql`excluded.end_epoch` },
 						});
 				}
@@ -130,25 +145,27 @@ export function startServer() {
 
 	app.put(
 		FORCE_PUSH,
-		withAuth<SyncPayload<"in">, void>((userId, { progress, sessions }) =>
+		withAuth<SyncPayload<"in">, void>(db, (user, { progress, sessions }) =>
 			db.transaction(async (tx) => {
-				await updateSyncEpoch(tx, userId);
+				await updateSyncEpoch(tx, user.id);
 				if (progress) {
 					await tx
 						.delete(questionProgress)
-						.where(eq(questionProgress.userId, userId));
+						.where(eq(questionProgress.userId, user.id));
 					if (progress.length) {
 						await tx
 							.insert(questionProgress)
-							.values(progress.map((p) => ({ ...p, userId })));
+							.values(progress.map((p) => ({ ...p, userId: user.id })));
 					}
 				}
 				if (sessions) {
-					await tx.delete(studySession).where(eq(studySession.userId, userId));
+					await tx
+						.delete(studySessions)
+						.where(eq(studySessions.userId, user.id));
 					if (sessions.length) {
 						await tx
-							.insert(studySession)
-							.values(sessions.map((s) => ({ ...s, userId })));
+							.insert(studySessions)
+							.values(sessions.map((s) => ({ ...s, userId: user.id })));
 					}
 				}
 			}),
