@@ -18,8 +18,8 @@ import androidx.navigation.compose.rememberNavController
 import com.example.project.data.AppDatabase
 import com.example.project.data.repo.AppRepository
 import com.example.project.navigation.AppNavHost
-import com.example.project.navigation.BottomNavBar
-import com.example.project.navigation.QuizBottomNavBar
+import com.example.project.navigation.MainNavBar
+import com.example.project.navigation.QuizNavBar
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 
@@ -47,8 +47,8 @@ class MainActivity : ComponentActivity() {
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     bottomBar = {
-                        if (isQuizRoute) QuizBottomNavBar(navController)
-                        else BottomNavBar(navController)
+                        if (isQuizRoute) QuizNavBar(navController)
+                        else MainNavBar(navController)
                     },
                 ) { innerPadding ->
                     AppNavHost(navController, innerPadding, repo)

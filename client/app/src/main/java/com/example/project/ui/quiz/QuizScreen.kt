@@ -35,14 +35,14 @@ fun QuizScreen(
     groupId: String,
     groupName: String,
     repo: AppRepository,
-    onQuizComplete: () -> Unit,
+    onQuizEnd: () -> Unit,
 ) {
     val viewModel: QuizViewModel = viewModel(factory = QuizViewModel.Factory(repo, groupId))
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     if (uiState.isSessionComplete) {
         LaunchedEffect(Unit) {
-            onQuizComplete()
+            onQuizEnd()
         }
         return
     }

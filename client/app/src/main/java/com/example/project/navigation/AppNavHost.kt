@@ -1,11 +1,16 @@
 package com.example.project.navigation
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -20,26 +25,33 @@ import com.example.project.ui.quiz.QuizScreen
 import com.example.project.ui.stats.StatsScreen
 import com.example.project.ui.sync.SyncScreen
 
-data class BottomDestination(val route: String, val label: String)
+data class Destination(val route: String, val label: String, val icon: @Composable () -> Unit)
+
+val destinations = listOf(
+    Destination(AppRoutes.HOME, "Home") {
+        Icon(Icons.Filled.Home, null)
+    },
+    Destination(AppRoutes.STATS, "Stats") {
+        Icon(Icons.Filled.BarChart, null)
+    },
+    Destination(AppRoutes.SYNC, "Sync") {
+        Icon(Icons.Filled.Sync, null)
+    },
+)
 
 @Composable
-fun BottomNavBar(navController: NavHostController) {
+fun MainNavBar(navController: NavHostController) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-
     NavigationBar {
-        listOf(
-            BottomDestination(AppRoutes.HOME, "Home"),
-            BottomDestination(AppRoutes.STATS, "Stats"),
-            BottomDestination(AppRoutes.SYNC, "Sync"),
-        ).forEach {
+        destinations.forEach {
             NavigationBarItem(
                 selected = currentRoute == it.route,
-                icon = { Text("") },
+                icon = it.icon,
                 label = { Text(it.label) },
                 onClick = {
                     navController.navigate(it.route) {
-                        popUpTo(AppRoutes.HOME) { inclusive = false }
+                        popUpTo(AppRoutes.HOME)
                         launchSingleTop = true
                     }
                 },
@@ -49,23 +61,19 @@ fun BottomNavBar(navController: NavHostController) {
 }
 
 @Composable
-fun QuizBottomNavBar(navController: NavHostController) {
+fun QuizNavBar(navController: NavHostController) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val groupName = backStackEntry?.arguments?.getString("groupName").orEmpty()
     NavigationBar {
         NavigationBarItem(
             selected = false,
-            icon = { Text("") },
+            icon = destinations.first().icon,
             label = { Text("Home") },
-            onClick = {
-                navController.navigate(AppRoutes.HOME) {
-                    popUpTo(AppRoutes.HOME)
-                }
-            },
+            onClick = navController::popBackStack
         )
         NavigationBarItem(
             selected = true,
-            icon = { Text("") },
+            icon = { Icon(Icons.Filled.Quiz, null) },
             label = { Text(groupName) },
             onClick = { /* Already on the quiz screen, so do nothing on click */ },
         )
@@ -93,15 +101,13 @@ fun AppNavHost(
                 navArgument("groupId") { type = NavType.StringType },
                 navArgument("groupName") { type = NavType.StringType },
             ),
-        ) { backStackEntry ->
-            val groupId = backStackEntry.arguments?.getString("groupId")
-            val groupName = backStackEntry.arguments?.getString("groupName")
-            if (groupId == null || groupName == null) {
-                LaunchedEffect(Unit) { navController.popBackStack() }
-                return@composable
-            }
-            QuizScreen(innerPadding, groupId, groupName, repo) {
-                navController.popBackStack(route = AppRoutes.HOME, inclusive = false)
+        ) {
+            val groupId = it.arguments?.getString("groupId")
+            val groupName = it.arguments?.getString("groupName")
+            if (groupId != null && groupName != null) {
+                QuizScreen(innerPadding, groupId, groupName, repo) {
+                    navController.popBackStack()
+                }
             }
         }
 
